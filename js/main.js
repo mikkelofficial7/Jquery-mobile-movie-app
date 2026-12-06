@@ -17,6 +17,19 @@ var tv_currentPagePopular = 1;
 var tv_currentPageTopRated = 1;
 var currentPageReview = 1;
 
+// On the standalone detail page (detail/index.html) router.js is not loaded, so
+// provide a no-op AppRouter so shared handlers in this file stay safe there.
+if (!window.AppRouter) {
+	window.AppRouter = {
+		go: function () {},
+		setDetail: function () {},
+		setCast: function () {},
+		setReview: function () {},
+		isPage: function () { return false; },
+		currentPage: function () { return "main"; }
+	};
+}
+
 document.addEventListener("DOMContentLoaded", function () {
 	const baseUrl = window.location.origin;
 	isLocalEnv = !baseUrl.includes("vercel.app");
@@ -104,24 +117,6 @@ $(document).ready(function() {
 			runTvShowTopRatedList(tv_currentPageTopRated);
 		});
 
-		// HYPERLINK CAST AND DETAIL
-
-		$(document).on("click", "#externalLink", function () {
-			var currentActiveDetailId = $(this).attr("data-slug");
-			var currentActiveDetailDisplayType = $(this).attr("data-ref");
-			var externalOpenNewTabUrl = getExternalDetailPageUrl(currentActiveDetailDisplayType, currentActiveDetailId);
-
-			window.open(externalOpenNewTabUrl, "_blank");
-		});
-
-		$(document).on("click", "#externalLinkCast", function () {
-			var currentActiveDetailId = $(this).attr("data-slug");
-			var currentActiveDetailDisplayType = $(this).attr("data-ref");
-			var externalOpenNewTabUrl = getExternalDetailPageUrl(currentActiveDetailDisplayType, currentActiveDetailId);
-
-			window.open(externalOpenNewTabUrl, "_blank");
-		});
-
 		// MOVIE AND TV SHOW DETAIL PART
 
 		$(document).on("click", ".list-tv-movie", function () {
@@ -140,7 +135,8 @@ $(document).ready(function() {
 		// CAST DETAIL PART
 
 		$(document).on("click", ".list-cast", function () {
-			var currentActiveDetailId = $(this).attr("data-slug");		
+			var currentActiveDetailId = $(this).attr("data-slug");
+			AppRouter.setCast(currentActiveDetailId);
 			runDetailCastData(currentActiveDetailId);
 		});
 
@@ -153,6 +149,8 @@ $(document).ready(function() {
 			var itemPoster = $(this).attr("data-image");
 			var title = $(this).attr("data-title-name");
 
+			AppRouter.setReview(displayType, id);
+
 			const imageUrl = itemPoster == null
 							? defaultPosterImage
 							: baseImageLoad + itemPoster;
@@ -163,7 +161,7 @@ $(document).ready(function() {
 
 			$("#btn-load-more-all-review").attr("data-ref", displayType);
 			$("#btn-load-more-all-review").attr("data-slug", id);
-			
+
 			$("#review-list").html("");
 			$("#load-more-all-review").removeClass("hidden");
 			runReviewList(id, displayType, "#review-list", currentPageReview, 50, 250, true, (listReview) => {})
@@ -176,6 +174,8 @@ $(document).ready(function() {
 			var displayType = $(this).attr("data-ref");
 			var itemPoster = $(this).attr("data-image");
 			var title = $(this).attr("data-title-name");
+
+			AppRouter.setReview(displayType, id);
 
 			const imageUrl = itemPoster == null
 							? defaultPosterImage
@@ -1337,8 +1337,6 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 	var hrefCast = isDisplayOnly ? "#" : "#item-cast";
 	var hrefSimilar = isDisplayOnly ? "#" : "#item-detail";
 		
-	$("#externalLink").attr("data-ref", "movie");
-	$("#externalLink").attr("data-slug", movieId);
 
 	$("#itemSimilarTitle").text("Similar movies you'd like");
 	$("#item-reviews-title").text("What they said about this movie?");
@@ -1605,8 +1603,6 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 	var hrefCast = isDisplayOnly ? "#" : "#item-cast";
 	var hrefSimilar = isDisplayOnly ? "#" : "#item-detail";
 
-	$("#externalLink").attr("data-ref", "tv");
-	$("#externalLink").attr("data-slug", tvShowId);
 
 	$("#itemSimilarTitle").text("Similar TV show you'd like");
 	$("#item-reviews-title").text("What they said about this TV show?");
@@ -1880,9 +1876,6 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 	}
 
 	var hrefMovie = isDisplayOnly ? "#" : "#item-detail";
-
-	$("#externalLinkCast").attr("data-ref", "cast");
-	$("#externalLinkCast").attr("data-slug", castId);
 
 	const apikey = await decryptString(ciphertext, iv, password);
 
