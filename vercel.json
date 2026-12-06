@@ -8,10 +8,6 @@
   ],
   "rewrites": [
     {
-      "source": "/detail/:type/:id",
-      "destination": "/detail/index.html"
-    },
-    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

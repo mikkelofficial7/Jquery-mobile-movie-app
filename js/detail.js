@@ -1,4 +1,11 @@
 document.addEventListener("DOMContentLoaded", function () {
+	// Only the standalone detail page (detail/index.html) renders here. In the
+	// main app, /detail/* is served by index.html and the router renders it, so
+	// running this block there would double-render with the wrong (display-only) mode.
+	if (!document.getElementById("external-section-detail")) {
+		return;
+	}
+
 	let type = "";
 	let id = "";
 
