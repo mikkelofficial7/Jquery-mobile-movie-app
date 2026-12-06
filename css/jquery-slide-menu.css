@@ -19,7 +19,11 @@ body
 	width: 185px;
 	height: 100%;
 	display: block !important;
-	float: left;
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 1000;
+	overflow-y: auto;
 	visibility: hidden;
 }
 #side-menu ul {
