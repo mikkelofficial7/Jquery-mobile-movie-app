@@ -149,6 +149,9 @@
 		$("#btn-load-more-all-review").attr("data-ref", type).attr("data-slug", id);
 		$("#review-list").html("");
 		$("#load-more-all-review").removeClass("hidden");
+		if (typeof runReviewHeader === "function") {
+			runReviewHeader(id, type); // poster + title (empty on a cold deep link otherwise)
+		}
 		runReviewList(id, type, "#review-list", 1, 50, 250, true, function () {});
 	}
 

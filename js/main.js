@@ -772,6 +772,30 @@ async function runReviewList(id = "", displayType = "", parentList = "", page = 
 	});
 }
 
+// Fills the review page header (poster + title). Used on a cold deep link /
+// refresh of /review/{type}/{id}, where the in-app click handler never ran.
+async function runReviewHeader(id = "", displayType = "") {
+	if (id == "" || displayType == "") {
+		return;
+	}
+
+	const apikey = await decryptString(ciphertext, iv, password);
+
+	$.getJSON(`${baseUrlTmdb}${displayType}/${id}?api_key=${apikey}`, function(data) {
+		const title = data.title || data.name || "N/A";
+		const imageUrl = data.poster_path == null
+			? defaultPosterImage
+			: baseImageLoad + data.poster_path;
+
+		$("#review-movie-title").text(title);
+		$("#review-movie-poster").attr("src", imageUrl);
+		$("#review-movie-poster-bg").attr("src", imageUrl);
+
+		$("#btn-load-more-all-review").attr("data-image", data.poster_path);
+		$("#btn-load-more-all-review").attr("data-title-name", title);
+	});
+}
+
 async function runNowPlayingList(currentPage) {
 	if (currentPage < 2) {
 		$("#movieListNowPlaying").removeClass("grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2");
