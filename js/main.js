@@ -36,8 +36,9 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 $(document).ready(function() {	
-	setInterval(() => {
+	const starInterval = setInterval(() => {
 		const star = document.getElementById("starIcon");
+		if (!star) { clearInterval(starInterval); return; }
 		star.classList.toggle("opacity-0");
 	}, 500);
 
@@ -1346,7 +1347,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 		if (backdropImages[index]) {
 			const selectedPath = backdropImages[index].file_path;
 			const imageUrl = selectedPath
-			? baseImageLoad + selectedPath
+			? baseBackdropLoad + selectedPath
 			: defaultPosterImage;
 
 			$("#item-banner").attr("src", imageUrl);
@@ -1457,7 +1458,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 
 		const backdropUrl = data.backdrop_path == null
 					? defaultPosterImage
-					: baseImageLoad + data.backdrop_path;
+					: baseBackdropLoad + data.backdrop_path;
 
 		document.getElementById("item-banner").src = backdropUrl;
 		document.getElementById("item-bg").src = imageUrl;
@@ -1613,7 +1614,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 		if (backdropImages[index]) {
 			const selectedPath = backdropImages[index].file_path;
 			const imageUrl = selectedPath
-			? baseImageLoad + selectedPath
+			? baseBackdropLoad + selectedPath
 			: defaultPosterImage;
 
 			$("#item-banner").attr("src", imageUrl);
@@ -1724,7 +1725,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 
 		const backdropUrl = data.backdrop_path == null
 					? defaultPosterImage
-					: baseImageLoad + data.backdrop_path;
+					: baseBackdropLoad + data.backdrop_path;
 
 		document.getElementById("item-banner").src = backdropUrl;
 		document.getElementById("item-bg").src = imageUrl;
@@ -2194,12 +2195,15 @@ function convertDate(input) {
 
 function autoScroll(parentName = "", pixelPerFrame = 1) {
   if (parentName != "") {
-	const parent = document.getElementById(parentName).scrollLeft += pixelPerFrame;
+	const parent = document.getElementById(parentName);
+	if (!parent) return;
+
+	parent.scrollLeft += pixelPerFrame;
 
 	if (parent.scrollLeft >= parent.scrollWidth - parent.clientWidth) {
 		parent.scrollLeft = 0;
 	}
 
-	requestAnimationFrame(() => autoScroll(parentName));
+	requestAnimationFrame(() => autoScroll(parentName, pixelPerFrame));
   }
 }

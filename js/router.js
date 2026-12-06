@@ -115,21 +115,30 @@
 
 	// Re-render a data page from its route (used by back/forward and deep links).
 	function renderRoute(route) {
-		try {
-			if (route.pageId === "item-detail") {
-				if (route.type === "tv" && typeof runDetailTvShowData === "function") {
-					runDetailTvShowData(route.id);
-				} else if (typeof runDetailMovieData === "function") {
-					runDetailMovieData(route.id);
+		var run = function () {
+			try {
+				if (route.pageId === "item-detail") {
+					if (route.type === "tv" && typeof runDetailTvShowData === "function") {
+						runDetailTvShowData(route.id);
+					} else if (typeof runDetailMovieData === "function") {
+						runDetailMovieData(route.id);
+					}
+				} else if (route.pageId === "item-cast") {
+					if (typeof runDetailCastData === "function") {
+						runDetailCastData(route.id);
+					}
+				} else if (route.pageId === "item-all-review") {
+					renderReview(route.type, route.id);
 				}
-			} else if (route.pageId === "item-cast") {
-				if (typeof runDetailCastData === "function") {
-					runDetailCastData(route.id);
-				}
-			} else if (route.pageId === "item-all-review") {
-				renderReview(route.type, route.id);
-			}
-		} catch (e) {}
+			} catch (e) {}
+		};
+
+		// Ensure API keys are loaded before any decryptString() call fires.
+		if (typeof loadEnvKeys === "function") {
+			loadEnvKeys().then(run);
+		} else {
+			run();
+		}
 	}
 
 	function renderReview(type, id) {

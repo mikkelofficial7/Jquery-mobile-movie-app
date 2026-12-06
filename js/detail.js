@@ -17,21 +17,25 @@ document.addEventListener("DOMContentLoaded", function () {
 		}
 	}
 	
-	if (type.toLowerCase() === "movie") {
-		$("#external-section-detail").removeClass("hidden");
-		$("#external-section-cast").addClass("hidden");
-		runDetailMovieData(id, true)
+	// Wait for the API keys before rendering, otherwise decryptString throws
+	// an OperationError on a cold load / refresh (keys not fetched yet).
+	loadEnvKeys().then(() => {
+		if (type.toLowerCase() === "movie") {
+			$("#external-section-detail").removeClass("hidden");
+			$("#external-section-cast").addClass("hidden");
+			runDetailMovieData(id, true)
 
-	} else if (type.toLowerCase() === "tv") {
-		$("#external-section-detail").removeClass("hidden");
-		$("#external-section-cast").addClass("hidden");
-		runDetailTvShowData(id, true)
+		} else if (type.toLowerCase() === "tv") {
+			$("#external-section-detail").removeClass("hidden");
+			$("#external-section-cast").addClass("hidden");
+			runDetailTvShowData(id, true)
 
-	} else if (type.toLowerCase() === "cast") {
-		$("#external-section-detail").addClass("hidden");
-		$("#external-section-cast").removeClass("hidden");
-		runDetailCastData(id, true)
-	}
+		} else if (type.toLowerCase() === "cast") {
+			$("#external-section-detail").addClass("hidden");
+			$("#external-section-cast").removeClass("hidden");
+			runDetailCastData(id, true)
+		}
+	});
 });
 
 $(document).on("click", "#goToRealPage", function () {
