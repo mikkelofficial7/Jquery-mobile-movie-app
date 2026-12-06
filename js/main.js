@@ -651,8 +651,7 @@ async function getMovieReviewApi(id, displayType, page = 1, onComplete = () => {
 }
 
 async function runReviewListHome(listOfData = [], displayType = "", page = 1) {
-	if (listOfData.length < 1 && AppRouter.isPage("item-all-review")) {
-		window.location.href = document.referrer;
+	if (listOfData.length < 1) {
 		return;
 	}
 
@@ -759,8 +758,7 @@ async function runReviewListHome(listOfData = [], displayType = "", page = 1) {
 }
 
 async function runReviewList(id = "", displayType = "", parentList = "", page = 1, maxItem = 10, maxCommentLength = 150, addReadMoreButton = false, onComplete = () => {}) {
-	if (id == "" && AppRouter.isPage("item-all-review")) {
-		window.location.href = document.referrer;
+	if (id == "") {
 		return;
 	}
 
@@ -1326,10 +1324,7 @@ function countryCodeToFlagEmoji(countryCode) {
 }
 
 async function runDetailMovieData(movieId, isDisplayOnly = false) {	
-	if (movieId == null && AppRouter.isPage("item-detail")) {
-		window.location.href = document.referrer;
-		return;
-	} else if (movieId == null && !AppRouter.isPage("item-detail")) {
+	if (movieId == null) {
 		return;
 	}
 
@@ -1593,10 +1588,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 }
 
 async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
-	if (tvShowId == null && AppRouter.isPage("item-detail")) {
-		window.location.href = document.referrer;
-		return;
-	} else if (tvShowId == null && !AppRouter.isPage("item-detail")) {
+	if (tvShowId == null) {
 		return;
 	}
 
@@ -1871,10 +1863,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 }
 
 async function runDetailCastData(castId, isDisplayOnly = false) {
-	if (castId == null && AppRouter.isPage("item-cast")) {
-		window.location.href = document.referrer;
-		return;
-	} else if (castId == null && !AppRouter.isPage("item-cast")) {
+	if (castId == null) {
 		return;
 	}
 
