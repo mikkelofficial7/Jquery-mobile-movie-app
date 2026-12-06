@@ -124,13 +124,15 @@ $(document).ready(function() {
 
 		// MOVIE AND TV SHOW DETAIL PART
 
-		$(document).on("click", ".list-tv-movie", function () {		
+		$(document).on("click", ".list-tv-movie", function () {
 			var currentActiveDetailId = $(this).attr("data-slug");
 			var currentActiveDetailDisplayType = $(this).attr("data-ref");
 
 			if (currentActiveDetailDisplayType == "tv") {
+				AppRouter.setDetail("tv", currentActiveDetailId);
 				runDetailTvShowData(currentActiveDetailId)
 			} else if (currentActiveDetailDisplayType == "movie") {
+				AppRouter.setDetail("movie", currentActiveDetailId);
 				runDetailMovieData(currentActiveDetailId);
 			}
 		});
