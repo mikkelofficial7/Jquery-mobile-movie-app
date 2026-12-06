@@ -47,6 +47,9 @@ $(document).ready(function () {
             marginLeft: '0px'
           }, options.duration, options.easing, function() {
             menuStatus = false;
+            // Sidebar is position:fixed, so it paints above the content. Hide it
+            // once closed, otherwise it lingers over the left of the page.
+            $('#side-menu').css('visibility', 'hidden');
           });
 
           $('.overlapping-bg').animate({
