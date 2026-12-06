@@ -36,31 +36,34 @@
         <img id="item-bg" class="absolute inset-0 w-full h-full object-cover opacity-40 z-0"/>
         <div class="hidden topSnackbar fixed top-5 left-1/2 transform -translate-x-1/2 text-white text-sm px-4 py-2 rounded-lg shadow-lg z-50">
         </div>
-        <img id="item-banner" alt="Poster preview" class="relative z-10 w-full h-[250px] object-cover"/>
-        <div class="relative z-10 p-6 md:p-10 backdrop-blur-sm">
-          <header class="flex items-center gap-4 mb-6">
+        <!-- Hero: poster + data overlap in front of the big banner -->
+        <div class="relative z-10">
+          <img id="item-banner" alt="Poster preview" class="absolute inset-x-0 top-0 w-full h-[250px] object-cover z-0"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent z-[1]"></div>
+          <header class="relative z-10 flex items-end gap-4 px-6 md:px-10 pt-[150px] pb-6 text-[#f8f8ff]">
             <img id="item-poster" src="#" alt="Movie/TV Poster"
                 class="w-24 h-36 object-cover rounded shadow-md md:w-40 md:h-60"/>
             <div>
-              <div id="goToRealPage" 
+              <div id="goToRealPage"
                   class="text-sm text-[#121212] bg-gradient-to-b from-[#6facd5] to-[#456f9a] rounded-[6px] px-4 py-2 inline-flex items-center gap-2 mb-4">
                   <i class="fas fa-home"></i>
                   Open Website
-              </div> 
-              <div id="copyLink" 
+              </div>
+              <div id="copyLink"
                   class="text-sm text-[#121212] bg-gradient-to-b from-[#aaad29] to-[#858722] rounded-[6px] px-4 py-2 inline-flex items-center gap-2 mb-4">
                   <i class="fas fa-copy"></i>
                   Copy Link
-              </div>              
-                <h1 id="item-title" class="text-2xl md:text-3xl font-bold">N/A</h1>      
-                <p class="text-sm text-[#121212]"><b>Origin: </b><span id="item-country-flag">N/A</span></p>
-                <p class="text-sm text-[#121212]"><b>Release Date: </b><span id="item-release">N/A</span></p>             
-                <p class="text-sm text-[#121212]"><b>Rating: ⭐</b><span id="item-rating">0</span></p>
-                <p class="text-sm text-[#121212]"><span id="item-total-season"></span></p>
-                <p class="text-sm text-[#121212]"><span id="item-total-episode"></span></p>
+              </div>
+                <h1 id="item-title" class="text-2xl md:text-3xl font-bold">N/A</h1>
+                <p class="text-sm"><b>Origin: </b><span id="item-country-flag">N/A</span></p>
+                <p class="text-sm"><b>Release Date: </b><span id="item-release">N/A</span></p>
+                <p class="text-sm"><b>Rating: ⭐</b><span id="item-rating">0</span></p>
+                <p class="text-sm"><span id="item-total-season"></span></p>
+                <p class="text-sm"><span id="item-total-episode"></span></p>
             </div>
           </header>
-
+        </div>
+        <div class="relative z-10 px-6 md:px-10 pb-6 md:pb-10 backdrop-blur-sm">
           <div class="overflow-x-auto whitespace-nowrap py-4">
             <ul id="item-images-alternate" class="flex gap-4">
             </ul>
