@@ -141,6 +141,19 @@ $(document).ready(function() {
 			runDetailCastData(currentActiveDetailId);
 		});
 
+		// SHARE CURRENT PAGE (detail / cast / review)
+		$(document).on("click", ".btn-share", function () {
+			const shareUrl = window.location.href;
+
+			if (navigator.share) {
+				navigator.share({ title: document.title, url: shareUrl }).catch(() => {});
+			} else if (navigator.clipboard) {
+				navigator.clipboard.writeText(shareUrl)
+					.then(() => showSnackBar(2500, "Link copied successfully!", "#00b120"))
+					.catch(() => showSnackBar(2500, "Failed to copy link!", "#fc0404"));
+			}
+		});
+
 		// LOAD MORE REVIEW
 		$(document).on("click", ".btn-review-home", function () {
 			currentPageReview = 1;
