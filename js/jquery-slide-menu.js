@@ -31,11 +31,14 @@ $(document).ready(function () {
       $(document).on('click', 'a.showMenu', function(e) {
         e.preventDefault();
         if (!menuStatus) {
-          $('#side-menu').css('visibility', 'visible');
+          // Behind the content while sliding (reveal effect)...
+          $('#side-menu').css({ 'visibility': 'visible', 'z-index': -1 });
           $('.ui-page-active').animate({
             marginLeft: navWidth
           }, options.duration, options.easing, function() {
             menuStatus = true;
+            // ...then bring it on top once fully open so its items are clickable.
+            $('#side-menu').css('z-index', 1000);
           });
 
           $('.overlapping-bg').animate({
@@ -43,12 +46,13 @@ $(document).ready(function () {
           }, options.duration, options.easing);
 
         } else {
+          // Back behind the content while sliding closed.
+          $('#side-menu').css('z-index', -1);
           $('.ui-page-active').animate({
             marginLeft: '0px'
           }, options.duration, options.easing, function() {
             menuStatus = false;
-            // Sidebar is position:fixed, so it paints above the content. Hide it
-            // once closed, otherwise it lingers over the left of the page.
+            // Hide it once closed, otherwise it lingers over the left of the page.
             $('#side-menu').css('visibility', 'hidden');
           });
 
