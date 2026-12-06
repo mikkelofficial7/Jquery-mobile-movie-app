@@ -1,5 +1,8 @@
 $(document).ready(function () {
-  const hash = window.location.hash;
+  // Clean URLs use a path ("/now-playing"), not a hash. Derive the matching
+  // menu href ("#now-playing"; home -> "#main") from the current pathname.
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
+  const hash = '#' + (path || 'main');
 
   $('#side-menu ul li.menu-item a[href]').each(function () {
     const linkHref = $(this).attr('href');

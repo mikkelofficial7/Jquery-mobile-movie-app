@@ -47,11 +47,11 @@ $(document).ready(function() {
 		runReviewList()
 
 		$(document).on("click", "#today-trending-movie", function () {
-			window.location.href = getBaseUrl() + "#now-playing";
+			AppRouter.go("now-playing");
 		});
 
 		$(document).on("click", "#today-trending-tv", function () {
-			window.location.href = getBaseUrl() + "#tv-main";
+			AppRouter.go("tv-main");
 		});
 
 		runUpcomingList(currentPageUpcoming);
@@ -648,7 +648,7 @@ async function getMovieReviewApi(id, displayType, page = 1, onComplete = () => {
 }
 
 async function runReviewListHome(listOfData = [], displayType = "", page = 1) {
-	if (listOfData.length < 1 && window.location.hash == "#item-all-review") {
+	if (listOfData.length < 1 && AppRouter.isPage("item-all-review")) {
 		window.location.href = document.referrer;
 		return;
 	}
@@ -756,7 +756,7 @@ async function runReviewListHome(listOfData = [], displayType = "", page = 1) {
 }
 
 async function runReviewList(id = "", displayType = "", parentList = "", page = 1, maxItem = 10, maxCommentLength = 150, addReadMoreButton = false, onComplete = () => {}) {
-	if (id == "" && window.location.hash == "#item-all-review") {
+	if (id == "" && AppRouter.isPage("item-all-review")) {
 		window.location.href = document.referrer;
 		return;
 	}
@@ -1323,10 +1323,10 @@ function countryCodeToFlagEmoji(countryCode) {
 }
 
 async function runDetailMovieData(movieId, isDisplayOnly = false) {	
-	if (movieId == null && window.location.hash == "#item-detail") {
+	if (movieId == null && AppRouter.isPage("item-detail")) {
 		window.location.href = document.referrer;
 		return;
-	} else if (movieId == null && window.location.hash != "#item-detail") {
+	} else if (movieId == null && !AppRouter.isPage("item-detail")) {
 		return;
 	}
 
@@ -1591,10 +1591,10 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 }
 
 async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
-	if (tvShowId == null && window.location.hash == "#item-detail") {
+	if (tvShowId == null && AppRouter.isPage("item-detail")) {
 		window.location.href = document.referrer;
 		return;
-	} else if (tvShowId == null && window.location.hash != "#item-detail") {
+	} else if (tvShowId == null && !AppRouter.isPage("item-detail")) {
 		return;
 	}
 
@@ -1870,10 +1870,10 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 }
 
 async function runDetailCastData(castId, isDisplayOnly = false) {
-	if (castId == null && window.location.hash == "#item-cast") {
+	if (castId == null && AppRouter.isPage("item-cast")) {
 		window.location.href = document.referrer;
 		return;
-	} else if (castId == null && window.location.hash != "#item-cast") {
+	} else if (castId == null && !AppRouter.isPage("item-cast")) {
 		return;
 	}
 
