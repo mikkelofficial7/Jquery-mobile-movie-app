@@ -75,10 +75,14 @@ $(document).ready(function () {
           $('#side-menu li').removeClass('active');
           $link.parent().addClass('active');
 
+          // Put the sidebar behind so the page visibly slides over it (clean close)...
+          $('#side-menu').css('z-index', -1);
+
           $('.overlapping-bg').animate({
             marginLeft: '0px'
           }, options.duration, options.easing);
 
+          // ...then navigate only after the close animation finishes.
           $('.ui-page-active').animate({
             marginLeft: '0px'
           }, options.duration, options.easing, function() {
