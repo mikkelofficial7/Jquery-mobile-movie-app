@@ -141,17 +141,13 @@ $(document).ready(function() {
 			runDetailCastData(currentActiveDetailId);
 		});
 
-		// SHARE CURRENT PAGE (detail / cast / review)
+		// SHARE CURRENT PAGE (detail / cast / review): copy the URL to clipboard
 		$(document).on("click", ".btn-share", function () {
 			const shareUrl = window.location.href;
 
-			if (navigator.share) {
-				navigator.share({ title: document.title, url: shareUrl }).catch(() => {});
-			} else if (navigator.clipboard) {
-				navigator.clipboard.writeText(shareUrl)
-					.then(() => showSnackBar(2500, "Link copied successfully!", "#00b120"))
-					.catch(() => showSnackBar(2500, "Failed to copy link!", "#fc0404"));
-			}
+			navigator.clipboard.writeText(shareUrl)
+				.then(() => showSnackBar(2500, "Link copied successfully!", "#00b120"))
+				.catch(() => showSnackBar(2500, "Failed to copy link!", "#fc0404"));
 		});
 
 		// LOAD MORE REVIEW
