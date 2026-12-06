@@ -140,6 +140,14 @@ body
 	color:#666;
 	border-radius: 8px;
 }
+/* Circular cast avatars on the redesigned movie/TV detail page */
+#item-casts .poster-images-small
+{
+	width: 84px;
+	height: 84px;
+	border-radius: 9999px;
+	object-fit: cover;
+}
 .popup
 {
 	width: 200px;
