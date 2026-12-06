@@ -95,6 +95,17 @@ $(document).ready(function () {
         }
       });
 
+      // Close the sidebar before navigating to ANY page (e.g. detail/cast/review
+      // reached by clicking a poster while the menu is open), so it never sticks open.
+      $(document).on('pagebeforechange', function() {
+        if (menuStatus) {
+          menuStatus = false;
+          $('.ui-page-active').stop(true, true).css('marginLeft', '0px');
+          $('.overlapping-bg').stop(true, true).css('marginLeft', '0px');
+          $('#side-menu').css({ 'visibility': 'hidden', 'z-index': -1 });
+        }
+      });
+
       // Intercept button inside active/current page
       $(document).on('click', '.btn-inside-movie', function(e) {
         var $link = $("#section-inside-movie a");
