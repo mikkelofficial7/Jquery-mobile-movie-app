@@ -1349,7 +1349,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 			? baseImageLoad + selectedPath
 			: defaultPosterImage;
 
-			$("#item-bg").attr("src", imageUrl);
+			$("#item-banner").attr("src", imageUrl);
 		}
 	});
 
@@ -1459,7 +1459,8 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 					? defaultPosterImage
 					: baseImageLoad + data.backdrop_path;
 
-		document.getElementById("item-bg").src = backdropUrl;
+		document.getElementById("item-banner").src = backdropUrl;
+		document.getElementById("item-bg").src = imageUrl;
 		document.getElementById("item-tagline").textContent = data.tagline || "No tagline available.";
 
 		// production house
@@ -1615,12 +1616,12 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 			? baseImageLoad + selectedPath
 			: defaultPosterImage;
 
-			$("#item-bg").attr("src", imageUrl);
+			$("#item-banner").attr("src", imageUrl);
 		}
 	});
 
 	const apikey = await decryptString(ciphertext, iv, password);
-	
+
 	$.getJSON(baseUrlTmdb+"tv/"+tvShowId+"/images?api_key="+apikey, function(data) {
 		const posterList = document.getElementById("item-images-alternate");
 			posterList.innerHTML = "";
@@ -1725,7 +1726,8 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 					? defaultPosterImage
 					: baseImageLoad + data.backdrop_path;
 
-		document.getElementById("item-bg").src = backdropUrl;
+		document.getElementById("item-banner").src = backdropUrl;
+		document.getElementById("item-bg").src = imageUrl;
 		document.getElementById("item-tagline").textContent = data.tagline || "No tagline available.";
 
 		// production house
