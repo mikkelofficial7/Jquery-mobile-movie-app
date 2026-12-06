@@ -141,6 +141,19 @@ $(document).ready(function() {
 			runDetailCastData(currentActiveDetailId);
 		});
 
+		// SCROLL TO TOP
+		$(window).on("scroll", function () {
+			if ($(window).scrollTop() > 300) {
+				$("#btn-scroll-top").removeClass("hidden");
+			} else {
+				$("#btn-scroll-top").addClass("hidden");
+			}
+		});
+
+		$(document).on("click", "#btn-scroll-top", function () {
+			window.scrollTo({ top: 0, behavior: "smooth" });
+		});
+
 		// SHARE CURRENT PAGE (detail / cast / review): copy the URL to clipboard
 		$(document).on("click", ".btn-share", function () {
 			const shareUrl = window.location.href;
