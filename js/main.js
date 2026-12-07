@@ -204,27 +204,19 @@ $(document).ready(function() {
 			runSeasonEpisodes(tvId, seasonNumber);
 		});
 
-		// Season episodes "Load More" -> popup showing the full episode list,
-		// opened right below the button (not centered on screen).
+		// Season episodes "Load More" -> load ALL episodes into the same list,
+		// which becomes an inner vertically-scrollable area (no separate popup).
 		$(document).on("click", "#btn-load-more-season-episode", function () {
-			$("#season-episode-popup-title").text(currentSeasonLabel);
-			$("#season-episode-popup-list").html("");
+			$("#season-episode-list")
+				.html("")
+				.addClass("max-h-[480px] overflow-y-auto pr-1");
 
 			const fallbackStillUrl = getFallbackStillUrl(currentSeasonEpisodes);
 			currentSeasonEpisodes.forEach(episode => {
-				createEpisodeItem(episode, fallbackStillUrl, "#season-episode-popup-list");
+				createEpisodeItem(episode, fallbackStillUrl, "#season-episode-list");
 			});
 
-			$("#season-episode-popup").removeClass("hidden");
-
-			const popup = document.getElementById("season-episode-popup");
-			if (popup) {
-				popup.scrollIntoView({ behavior: "smooth", block: "nearest" });
-			}
-		});
-
-		$(document).on("click", "#btn-close-season-episode-popup", function () {
-			$("#season-episode-popup").addClass("hidden");
+			$("#load-more-season-episode").addClass("hidden");
 		});
 
 		// SCROLL TO TOP + fade the header while scrolling (opacity down to 0.3)
@@ -1839,7 +1831,6 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 		$("#item-season").html("");
 		$("#season-episode-wrapper").addClass("hidden");
 		$("#season-episode-list").html("");
-		$("#season-episode-popup").addClass("hidden");
 
 		document.getElementById("item-revenue").textContent =
 		data.revenue ? `$${data.revenue.toLocaleString()}` : "N/A";
@@ -2092,6 +2083,9 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 			createSeasonChip(tvShowId, season);
 		});
 
+		// Select the first season row by default so the episode list isn't empty.
+		$("#item-season .item-season-chip").first().trigger("click");
+
 		document.getElementById("item-revenue").textContent =
 		data.revenue ? `$${data.revenue.toLocaleString()}` : "N/A";
 
@@ -2208,9 +2202,8 @@ async function runSeasonEpisodes(tvShowId, seasonNumber) {
 
 	$("#season-episode-wrapper").removeClass("hidden");
 	$("#season-detail-title").text("Loading...");
-	$("#season-episode-list").html("");
+	$("#season-episode-list").html("").removeClass("max-h-[480px] overflow-y-auto pr-1");
 	$("#load-more-season-episode").addClass("hidden");
-	$("#season-episode-popup").addClass("hidden");
 
 	$.getJSON(`${baseUrlTmdb}tv/${tvShowId}/season/${seasonNumber}?api_key=${apikey}`, function(data) {
 		const episodes = data.episodes || [];
