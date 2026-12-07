@@ -50,7 +50,10 @@ input, textarea, select
 	position: fixed;
 	top: 0;
 	left: 0;
-	z-index: -1;
+	/* Non-negative: a negative z-index on this fixed element fails to paint
+	   (renders as black) during the slide transition in some browsers. It
+	   still renders behind the page because #side-menu is earlier in the DOM. */
+	z-index: 0;
 	overflow-y: auto;
 	visibility: hidden;
 }

@@ -31,14 +31,15 @@ $(document).ready(function () {
       $(document).on('click', 'a.showMenu', function(e) {
         e.preventDefault();
         if (!menuStatus) {
-          // Behind the content while sliding (reveal effect)...
-          $('#side-menu').css({ 'visibility': 'visible', 'z-index': -1 });
+          // #side-menu is earlier in the DOM than the page, so it naturally
+          // paints behind the page (reveal effect) without touching z-index
+          // (negative z-index on this fixed element fails to paint in some
+          // browsers, leaving a black gap mid-transition).
+          $('#side-menu').css('visibility', 'visible');
           $('.ui-page-active').animate({
             marginLeft: navWidth
           }, options.duration, options.easing, function() {
             menuStatus = true;
-            // ...then bring it on top once fully open so its items are clickable.
-            $('#side-menu').css('z-index', 1000);
           });
 
           $('.overlapping-bg').animate({
@@ -46,8 +47,6 @@ $(document).ready(function () {
           }, options.duration, options.easing);
 
         } else {
-          // Back behind the content while sliding closed.
-          $('#side-menu').css('z-index', -1);
           $('.ui-page-active').animate({
             marginLeft: '0px'
           }, options.duration, options.easing, function() {
@@ -75,9 +74,6 @@ $(document).ready(function () {
           $('#side-menu li').removeClass('active');
           $link.parent().addClass('active');
 
-          // Put the sidebar behind so the page visibly slides over it (clean close)...
-          $('#side-menu').css('z-index', -1);
-
           $('.overlapping-bg').animate({
             marginLeft: '0px'
           }, options.duration, options.easing);
@@ -102,7 +98,7 @@ $(document).ready(function () {
           menuStatus = false;
           $('.ui-page-active').stop(true, true).css('marginLeft', '0px');
           $('.overlapping-bg').stop(true, true).css('marginLeft', '0px');
-          $('#side-menu').css({ 'visibility': 'hidden', 'z-index': -1 });
+          $('#side-menu').css('visibility', 'hidden');
         }
       });
 
