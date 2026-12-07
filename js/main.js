@@ -131,6 +131,9 @@ $(document).ready(function() {
 				AppRouter.setDetail("movie", currentActiveDetailId);
 				runDetailMovieData(currentActiveDetailId);
 			}
+
+			// Open the detail page from the top
+			setTimeout(function () { window.scrollTo(0, 0); }, 0);
 		});
 
 		// CAST DETAIL PART
@@ -1374,7 +1377,14 @@ function countryCodeToFlagEmoji(countryCode) {
 	);
 }
 
-async function runDetailMovieData(movieId, isDisplayOnly = false) {	
+function setDetailHeaderTitle(title) {
+	const el = document.getElementById("detail-header-title");
+	if (el) {
+		el.textContent = title || "Detail Page";
+	}
+}
+
+async function runDetailMovieData(movieId, isDisplayOnly = false) {
 	if (movieId == null) {
 		return;
 	}
@@ -1498,6 +1508,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 					: baseImageLoad + data.poster_path;
 
 		document.getElementById("item-title").textContent = data.title;
+		setDetailHeaderTitle(data.title);
 		document.getElementById("item-release").textContent = convertDate(data.release_date);
 		document.getElementById("item-rating").textContent = `${Number(data.vote_average.toFixed(1))}/10`;
 		document.getElementById("item-poster").src = imageUrl;
@@ -1542,38 +1553,28 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 		});
 
 		// casts
-		var allCasts = []
+		var allCasts = data.credits.cast || [];
+		var castShown = 0;
+		const castPerPage = 8;
 
-		$("#item-casts").html("N/A");
+		$("#item-casts").html(allCasts.length > 0 ? "" : "N/A");
 
-		if (data.credits.cast.length > 0) {
-			$("#item-casts").html("");
-		}
-		$.each(data.credits.cast, function(index, cast) {
-			allCasts = data.credits.cast;
-		});
-
-		if (allCasts.length > 6) {
-			$("#load-more-cast").removeClass("hidden")
-		} else {
-			$("#load-more-cast").addClass("hidden")
-		}
-
-		const takeOnlyCast = allCasts
-					.sort()
-					.slice(0, 6);
-
-		takeOnlyCast.forEach(cast => {
-			createItemElementCast(cast, "cast", hrefCast);	
-		});
-
-		$(document).on("click", "#btn-load-more-cast", function () {
-			$("#item-casts").html("");
-			$("#load-more-cast").addClass("hidden")
-
-			allCasts.forEach(cast => {
+		function showMoreCast() {
+			allCasts.slice(castShown, castShown + castPerPage).forEach(cast => {
 				createItemElementCast(cast, "cast", hrefCast);
 			});
+			castShown += castPerPage;
+			if (castShown >= allCasts.length) {
+				$("#load-more-cast").addClass("hidden");
+			} else {
+				$("#load-more-cast").removeClass("hidden");
+			}
+		}
+
+		showMoreCast();
+
+		$(document).off("click", "#btn-load-more-cast").on("click", "#btn-load-more-cast", function () {
+			showMoreCast();
 		});
 
 		// country released
@@ -1619,6 +1620,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 						: baseImageLoad + data.movie_results[0].poster_path;
 
 				document.getElementById("item-title").textContent = data.movie_results[0].title;
+		setDetailHeaderTitle(data.movie_results[0].title);
 				document.getElementById("item-release").textContent = convertDate(data.movie_results[0].release_date);
 				document.getElementById("item-rating").textContent = `${Number(data.movie_results[0].vote_average.toFixed(1))}/10`;
 				document.getElementById("item-poster").src = imageUrl;
@@ -1762,6 +1764,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 						: baseImageLoad + data.poster_path;
 
 		document.getElementById("item-title").textContent = data.name;
+		setDetailHeaderTitle(data.name);
 		document.getElementById("item-release").textContent = convertDate(data.first_air_date);
 		document.getElementById("item-rating").textContent = `${Number(data.vote_average.toFixed(1))}/10`;
 		document.getElementById("item-poster").src = imageUrl;
@@ -1806,38 +1809,28 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 		});
 		
 		// casts
-		var allCasts = []
+		var allCasts = data.credits.cast || [];
+		var castShown = 0;
+		const castPerPage = 8;
 
-		$("#item-casts").html("N/A");
+		$("#item-casts").html(allCasts.length > 0 ? "" : "N/A");
 
-		if (data.credits.cast.length > 0) {
-			$("#item-casts").html("");
-		}
-		$.each(data.credits.cast, function(index, cast) {
-			allCasts = data.credits.cast;
-		});
-
-		if (allCasts.length > 6) {
-			$("#load-more-cast").removeClass("hidden")
-		} else {
-			$("#load-more-cast").addClass("hidden")
-		}
-
-		const takeOnlyCast = allCasts
-					.sort()
-					.slice(0, 6);
-
-		takeOnlyCast.forEach(cast => {
-			createItemElementCast(cast, "cast", hrefCast);
-		});
-
-		$(document).on("click", "#btn-load-more-cast", function () {
-			$("#item-casts").html("");
-			$("#load-more-cast").addClass("hidden")
-			
-			allCasts.forEach(cast => {
+		function showMoreCast() {
+			allCasts.slice(castShown, castShown + castPerPage).forEach(cast => {
 				createItemElementCast(cast, "cast", hrefCast);
 			});
+			castShown += castPerPage;
+			if (castShown >= allCasts.length) {
+				$("#load-more-cast").addClass("hidden");
+			} else {
+				$("#load-more-cast").removeClass("hidden");
+			}
+		}
+
+		showMoreCast();
+
+		$(document).off("click", "#btn-load-more-cast").on("click", "#btn-load-more-cast", function () {
+			showMoreCast();
 		});
 
 		// country released
@@ -1895,6 +1888,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 						: baseImageLoad + data.tv_results[0].poster_path;
 
 				document.getElementById("item-title").textContent = data.tv_results[0].name;
+		setDetailHeaderTitle(data.tv_results[0].name);
 				document.getElementById("item-release").textContent = convertDate(data.tv_results[0].first_air_date);
 				document.getElementById("item-rating").textContent = `${Number(data.tv_results[0].vote_average.toFixed(1))}/10`;
 				document.getElementById("item-poster").src = imageUrl;
