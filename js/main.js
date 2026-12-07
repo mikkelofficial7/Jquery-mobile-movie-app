@@ -189,6 +189,18 @@ $(document).ready(function() {
 			runDetailCastData(currentActiveDetailId);
 		});
 
+		// Review card click -> reviewer's review detail page (that one review, full text)
+		$(document).on("click", ".list-review-card", function () {
+			var reviewId = $(this).attr("data-review-id");
+			if (!reviewId) {
+				return;
+			}
+
+			AppRouter.setReviewDetail(reviewId);
+			runReviewDetail(reviewId);
+			AppRouter.go("item-review-detail");
+		});
+
 		// TOTAL SEASONS chip bar -> load that season's episode list
 		$(document).on("click", ".item-season-chip", function () {
 			var tvId = $(this).attr("data-tv-id");
@@ -289,7 +301,9 @@ $(document).ready(function() {
 			})
 		});
 
-		$(document).on("click", ".review-read-more", function () {
+		$(document).on("click", ".review-read-more", function (e) {
+			e.stopPropagation(); // don't also trigger the review card's own click-through
+
 			const $clickedSpan = $(this);
 			const $parentParagraph = $clickedSpan.closest('p');
 
@@ -922,6 +936,33 @@ async function openReviewHeader(id = "", displayType = "") {
 		$("#btn-load-more-all-review").attr("data-slug", id);
 		$("#btn-load-more-all-review").attr("data-image", data.poster_path);
 		$("#btn-load-more-all-review").attr("data-title-name", title);
+	});
+}
+
+// Reviewer's review detail page: one review's full text, fetched by its own
+// review id, shown in the same hero layout as the Review page (repurposed
+// for the reviewer's name/avatar/rating instead of a movie/show).
+async function runReviewDetail(reviewId) {
+	if (!reviewId) {
+		return;
+	}
+
+	const apikey = await decryptString(ciphertext, iv, password);
+
+	$.getJSON(`${baseUrlTmdb}review/${reviewId}?api_key=${apikey}`, function(data) {
+		const authorName = data.author_details.name || data.author_details.username || "Anonymous";
+		const avatarUrl = data.author_details.avatar_path == null
+			? defaultActorImage
+			: baseImageLoad + data.author_details.avatar_path;
+
+		$("#review-detail-header-title").text(authorName + "'s All Reviews");
+		$("#review-detail-name").text(authorName);
+		$("#review-detail-poster").attr("src", avatarUrl);
+		$("#review-detail-bg").attr("src", avatarUrl);
+		$("#review-detail-banner").attr("src", avatarUrl);
+		$("#review-detail-time").text(timeAgo(data.updated_at || data.created_at));
+		$("#review-detail-rating").text(data.author_details.rating != null ? data.author_details.rating + "/10" : "No Rating");
+		$("#review-detail-content").text(data.content && data.content.length > 0 ? data.content : "No content available");
 	});
 }
 
@@ -2335,7 +2376,9 @@ function createElementReviewList(listReview, parentList, maxItem, maxCommentLeng
 			? "https://connectkaro.org/wp-content/uploads/2019/03/placeholder-profile-male-500x500.png"
 			: baseImageLoad + data.author_details.avatar_path;
 
-		const $li = $('<li>').addClass('bg-[#1b1b1b] rounded-xl p-4 flex gap-4 shadow');
+		const $li = $('<li>')
+		.addClass('list-review-card bg-[#1b1b1b] rounded-xl p-4 flex gap-4 shadow cursor-pointer hover:bg-white/5 transition-all')
+		.attr('data-review-id', data.id);
 
 		const $img = $('<img>')
 		.attr('src', imageUrl)

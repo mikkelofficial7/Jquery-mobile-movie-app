@@ -789,6 +789,48 @@
     </div>
   </div>
 
+  <!-- Reviewer's review detail page (same UI as Review page, repurposed for one review) -->
+  <div data-role="page" id="item-review-detail" data-url="item-review-detail" data-title="MoviSnap | Reviewer" data-theme="b" class="pages">
+    <!-- header -->
+    <div class="app-header sticky top-0 z-50 w-full bg-gradient-to-b from-[#fceda7] to-[#fbef7e] shadow-lg backdrop-blur-lg">
+      <div class="flex items-center justify-between px-4 py-3 mx-auto">
+        <a href="#" class="showMenu text-[#f8f8ff] p-2 rounded-md hover:bg-[#f8f8ff]/10 transition duration-300">
+          <i class="fas fa-bars text-[#f8f8ff]"></i>
+        </a>
+        <h1 id="review-detail-header-title" class="text-[#f8f8ff] text-lg font-bold tracking-wide text-center flex-1 truncate px-2">Reviewer</h1>
+        <div class="btn-share flex items-center gap-1 text-[#f8f8ff] cursor-pointer p-2 rounded-md hover:bg-[#f8f8ff]/10 transition duration-300">
+          <i class="fas fa-share-nodes"></i>
+          <span class="text-sm">Share</span>
+        </div>
+      </div>
+    </div>
+    <!-- header -->
+    <div data-role="content" class="p-4 space-y-6">
+      <div class="hidden topSnackbar fixed top-5 left-1/2 transform -translate-x-1/2 text-[#f8f8ff] text-sm px-4 py-2 rounded-lg shadow-lg z-50"></div>
+      <!-- Hero: same design as the Review page, repurposed for the reviewer's data -->
+      <div class="relative overflow-hidden rounded-lg shadow-lg">
+        <img id="review-detail-bg" alt="Reviewer Background" class="absolute inset-0 w-full h-full object-cover opacity-10 z-0">
+        <img id="review-detail-banner" alt="Reviewer preview" class="absolute top-0 right-0 w-full h-[340px] object-cover object-top z-0 min-[750px]:h-full min-[750px]:w-[62%]"/>
+        <div class="absolute inset-0 z-[1] bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/50 to-transparent min-[750px]:bg-gradient-to-r min-[750px]:from-[#0f0f0f] min-[750px]:via-[#0f0f0f]/70 min-[750px]:to-transparent"></div>
+
+        <div class="relative z-10 flex flex-col gap-5 px-5 pt-[200px] pb-8 min-[750px]:flex-row min-[750px]:items-center min-[750px]:gap-8 min-[750px]:px-12 min-[750px]:pt-16 min-[750px]:min-h-[460px]">
+          <img id="review-detail-poster" alt="Reviewer Avatar" class="w-28 h-28 rounded-full object-cover shadow-2xl shrink-0 min-[750px]:w-52 min-[750px]:h-52"/>
+          <div class="min-[750px]:max-w-2xl [text-shadow:0_1px_4px_rgba(0,0,0,0.85)]">
+            <h1 id="review-detail-name" class="text-3xl font-bold leading-tight mb-3 min-[750px]:text-5xl">N/A</h1>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-300 mb-3">
+              <span id="review-detail-time">N/A</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm mb-1">
+              <i class="fas fa-star text-yellow-400"></i>
+              <span class="font-semibold"><span id="review-detail-rating">No Rating</span></span>
+            </div>
+            <p id="review-detail-content" class="mt-3 text-sm text-gray-300 leading-relaxed max-w-2xl min-[750px]:text-base whitespace-pre-wrap">No content available</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Scroll to top -->
   <div id="btn-scroll-top" class="hidden fixed bottom-6 right-6 z-[900] w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-b from-[#6facd5] to-[#456f9a] text-[#f8f8ff] shadow-lg cursor-pointer hover:scale-110 transition-all duration-300" aria-label="Scroll to top">
     <i class="fas fa-arrow-up"></i>

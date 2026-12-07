@@ -6,9 +6,10 @@
  * directly, so the address bar shows "/now-playing" instead of "/#now-playing".
  *
  * "Data" pages carry an id in the URL so they match the standalone/shareable pages:
- *   #item-detail       -> /detail/{movie|tv}/{id}
- *   #item-cast         -> /detail/cast/{id}
- *   #item-all-review   -> /review/{movie|tv}/{id}
+ *   #item-detail          -> /detail/{movie|tv}/{id}
+ *   #item-cast            -> /detail/cast/{id}
+ *   #item-all-review      -> /review/{movie|tv}/{id}
+ *   #item-review-detail   -> /review-detail/{review_id}
  *
  * Loaded AFTER jquery.js but BEFORE jquery.mobile.js so the mobileinit config
  * below runs before jQuery Mobile initializes.
@@ -38,6 +39,9 @@
 		if (seg[0] === "review" && (seg[1] === "movie" || seg[1] === "tv") && seg[2]) {
 			return { pageId: "item-all-review", type: seg[1], id: decodeURIComponent(seg[2]) };
 		}
+		if (seg[0] === "review-detail" && seg[1]) {
+			return { pageId: "item-review-detail", id: decodeURIComponent(seg[1]) };
+		}
 
 		var s = seg[0] || "main";
 		if (!/^[a-z0-9-]+$/i.test(s)) {
@@ -59,6 +63,8 @@
 				return "/detail/cast/" + encodeURIComponent(route.id);
 			case "item-all-review":
 				return "/review/" + route.type + "/" + encodeURIComponent(route.id);
+			case "item-review-detail":
+				return "/review-detail/" + encodeURIComponent(route.id);
 			default:
 				return toPath(route.pageId);
 		}
@@ -69,7 +75,8 @@
 		return (
 			(route.pageId === "item-detail" ||
 				route.pageId === "item-cast" ||
-				route.pageId === "item-all-review") &&
+				route.pageId === "item-all-review" ||
+				route.pageId === "item-review-detail") &&
 			!!route.id
 		);
 	}
@@ -129,6 +136,10 @@
 					}
 				} else if (route.pageId === "item-all-review") {
 					renderReview(route.type, route.id);
+				} else if (route.pageId === "item-review-detail") {
+					if (typeof runReviewDetail === "function") {
+						runReviewDetail(route.id);
+					}
 				}
 			} catch (e) {}
 		};
@@ -267,6 +278,9 @@
 			if (type === "movie" || type === "tv") {
 				setPending("item-all-review", type, id);
 			}
+		},
+		setReviewDetail: function (reviewId) {
+			setPending("item-review-detail", null, reviewId);
 		},
 		// True when the given page id is the one currently shown in the URL.
 		isPage: function (id) {
