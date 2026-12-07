@@ -951,10 +951,20 @@ async function runReviewDetail(reviewId) {
 
 	$.getJSON(`${baseUrlTmdb}review/${reviewId}?api_key=${apikey}`, function(data) {
 		const authorName = data.author_details.name || data.author_details.username || "Anonymous";
+		const rawAvatarPath = data.author_details.avatar_path;
 
-		let avatarUrl = data.author_details.avatar_path == null
-			? defaultActorImage
-			: baseImageLoad + data.author_details.avatar_path;
+		// TMDB prefixes an already-complete external avatar URL (e.g. Gravatar)
+		// with a leading "/" instead of a normal TMDB-relative path. Prepending
+		// baseImageLoad to that would produce a broken, double-prefixed URL.
+		let avatarUrl;
+		if (rawAvatarPath == null) {
+			avatarUrl = defaultActorImage;
+		} else if (/^\/https?:\/\//i.test(rawAvatarPath)) {
+			avatarUrl = rawAvatarPath.substring(1);
+		} else {
+			avatarUrl = baseImageLoad + rawAvatarPath;
+		}
+
 		if (avatarUrl.includes("2297419_orig.jpg")) {
 			avatarUrl = "https://connectkaro.org/wp-content/uploads/2019/03/placeholder-profile-male-500x500.png";
 		}
