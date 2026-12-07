@@ -1211,7 +1211,7 @@ function createActorSearchItem(item) {
 	const $a = $("<a>").attr("href", "#item-cast");
 
 	const $img = $("<img>")
-	.addClass("poster-images-small")
+	.addClass("poster-images")
 	.attr("alt", "Poster")
 	.attr("src", photoCast);
 
