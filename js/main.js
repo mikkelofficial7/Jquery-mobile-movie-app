@@ -1510,7 +1510,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 		document.getElementById("item-title").textContent = data.title;
 		setDetailHeaderTitle(data.title);
 		document.getElementById("item-release").textContent = convertDate(data.release_date);
-		document.getElementById("item-rating").textContent = `${Number(data.vote_average.toFixed(1))}/10`;
+		document.getElementById("item-rating").textContent = `${Number((data.vote_average || 0).toFixed(1))}/10`;
 		document.getElementById("item-poster").src = imageUrl;
 
 		const backdropUrl = data.backdrop_path == null
@@ -1622,7 +1622,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 				document.getElementById("item-title").textContent = data.movie_results[0].title;
 		setDetailHeaderTitle(data.movie_results[0].title);
 				document.getElementById("item-release").textContent = convertDate(data.movie_results[0].release_date);
-				document.getElementById("item-rating").textContent = `${Number(data.movie_results[0].vote_average.toFixed(1))}/10`;
+				document.getElementById("item-rating").textContent = `${Number((data.movie_results[0].vote_average || 0).toFixed(1))}/10`;
 				document.getElementById("item-poster").src = imageUrl;
 				document.getElementById("item-bg").src = imageUrl;
 			});
@@ -1766,7 +1766,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 		document.getElementById("item-title").textContent = data.name;
 		setDetailHeaderTitle(data.name);
 		document.getElementById("item-release").textContent = convertDate(data.first_air_date);
-		document.getElementById("item-rating").textContent = `${Number(data.vote_average.toFixed(1))}/10`;
+		document.getElementById("item-rating").textContent = `${Number((data.vote_average || 0).toFixed(1))}/10`;
 		document.getElementById("item-poster").src = imageUrl;
 
 		const backdropUrl = data.backdrop_path == null
@@ -1857,7 +1857,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 					: baseImageLoad + season.poster_path;
 
 			const seasonOrdinal = season.season_number < 1 ? "Special edition" : "Season "+season.season_number;
-			$("#item-season").append("<li class = 'list-season flex flex-col items-center justify-center text-center p-4' data-id='"+season.id+"'><a href='#item-season-"+season.id+"'><p>"+seasonOrdinal+"</p><br/><img alt='Poster' class = 'poster-images-small' src = "+posterSeason+"></img></a><br><p class = 'list-item-title'><b>Title : </b>"+truncateLongTitle(season.name, 30)+"</p><p><b>Rating : </b>⭐ "+season.vote_average+"/10</p><p>"+season.episode_count+" episode</p></a></li>");
+			$("#item-season").append("<li class = 'list-season flex flex-col items-center justify-center text-center p-4' data-id='"+season.id+"'><a href='#item-season-"+season.id+"'><p>"+seasonOrdinal+"</p><br/><img alt='Poster' class = 'poster-images-small' src = "+posterSeason+"></img></a><br><p class = 'list-item-title'><b>Title : </b>"+truncateLongTitle(season.name, 30)+"</p><p><b>Rating : </b>⭐ "+(season.vote_average || 0)+"/10</p><p>"+season.episode_count+" episode</p></a></li>");
 		});
 
 		document.getElementById("item-revenue").textContent =
@@ -1890,7 +1890,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 				document.getElementById("item-title").textContent = data.tv_results[0].name;
 		setDetailHeaderTitle(data.tv_results[0].name);
 				document.getElementById("item-release").textContent = convertDate(data.tv_results[0].first_air_date);
-				document.getElementById("item-rating").textContent = `${Number(data.tv_results[0].vote_average.toFixed(1))}/10`;
+				document.getElementById("item-rating").textContent = `${Number((data.tv_results[0].vote_average || 0).toFixed(1))}/10`;
 				document.getElementById("item-poster").src = imageUrl;
 			});
 		}
@@ -2064,7 +2064,7 @@ function createItemElementMovieTvShow(parentName, item, displayType, hrefDestina
 	li.appendChild(title);
 
 	const rating = document.createElement("p");
-	rating.innerHTML = "<b>Rating : </b>⭐ " + Number(item["vote_average"].toFixed(1)) + "/10";
+	rating.innerHTML = "<b>Rating : </b>⭐ " + Number((item["vote_average"] || 0).toFixed(1)) + "/10";
 	li.appendChild(rating);
 
 	const language = document.createElement("p");
