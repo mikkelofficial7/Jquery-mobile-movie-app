@@ -2271,7 +2271,7 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 				}
 
 				$.each(dataImdb.person_results[0].known_for, function(index, item) {
-					createItemElementMovieTvShow("cast-movies", item, item.media_type, hrefMovie);
+					createItemElementMovieTvShow("cast-movies", item, item.media_type, hrefMovie, true);
 				});
 			});
 		}
@@ -2296,7 +2296,7 @@ async function runCastRoles(castId, hrefMovie) {
 			$("#cast-roles").html(roles.length > 0 ? "" : "N/A");
 
 			roles.forEach(role => {
-				createItemElementMovieTvShow("cast-roles", role, role.media_type, hrefMovie);
+				createItemElementMovieTvShow("cast-roles", role, role.media_type, hrefMovie, true);
 			});
 		});
 	});
@@ -2395,11 +2395,25 @@ function createElementReviewHome() {
 	});
 }
 
-function createItemElementMovieTvShow(parentName, item, displayType, hrefDestination = "#item-detail") {
+// Maps an item's genre_ids (TMDB credits/known_for responses only carry ids,
+// not full genre objects) to names, using the already-loaded movieGenre/tvGenre lists.
+function getGenreNamesForItem(item, displayType) {
+	if (!item.genre_ids || item.genre_ids.length < 1) {
+		return [];
+	}
+
+	const genreList = displayType === "tv" ? tvGenre : movieGenre;
+	return item.genre_ids
+		.map(id => genreList.find(genre => genre.id === id))
+		.filter(genre => genre != null)
+		.map(genre => genre.name);
+}
+
+function createItemElementMovieTvShow(parentName, item, displayType, hrefDestination = "#item-detail", showGenreChips = false) {
 	const imageUrl = item['poster_path'] == null
 					? defaultMovieImage
 					: baseImageLoad + item['poster_path'];
-					
+
 	const name = item['title'] || item['name'];
 
 	const li = document.createElement("li");
@@ -2426,6 +2440,23 @@ function createItemElementMovieTvShow(parentName, item, displayType, hrefDestina
 
 	li.appendChild(link);
 	li.appendChild(document.createElement("br"));
+
+	if (showGenreChips) {
+		const genreNames = getGenreNamesForItem(item, displayType);
+		if (genreNames.length > 0) {
+			const genreBar = document.createElement("div");
+			genreBar.className = "flex flex-wrap gap-1 justify-center mb-1";
+
+			genreNames.slice(0, 2).forEach(genreName => {
+				const chip = document.createElement("span");
+				chip.className = "px-2 py-0.5 bg-[#363636] text-yellow-400 rounded-full text-[10px] font-medium";
+				chip.textContent = genreName;
+				genreBar.appendChild(chip);
+			});
+
+			li.appendChild(genreBar);
+		}
+	}
 
 	const title = document.createElement("p");
 	title.className = "list-item-title";
