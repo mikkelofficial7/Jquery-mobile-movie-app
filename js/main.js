@@ -319,8 +319,8 @@ $(document).ready(function() {
 				const areaApiKey = document.getElementById('input-api-key');
 				areaApiKey.classList.add('hidden');
 
-				toggle.classList.remove('bg-[#456f9a]')
-				toggle.classList.add('bg-[#9ebdd1]');
+				toggle.classList.remove('bg-[#f7c942]')
+				toggle.classList.add('bg-[#fceda7]');
 				toggle.classList.toggle(isToggleOn);
 				dot.style.transform = 'translateX(0)';
 
@@ -341,8 +341,8 @@ $(document).ready(function() {
 				const areaApiKey = document.getElementById('input-api-key');
 				areaApiKey.classList.remove('hidden');
 
-				toggle.classList.remove('bg-[#9ebdd1]')
-				toggle.classList.add('bg-[#456f9a]');
+				toggle.classList.remove('bg-[#fceda7]')
+				toggle.classList.add('bg-[#f7c942]');
 				toggle.classList.toggle(isToggleOn);
 				dot.style.transform = 'translateX(20px)';
 
@@ -1284,9 +1284,9 @@ async function populateItemGenre() {
 		const li = document.createElement("li");
 
 		if (selectedMovieGenreId.includes(this['id'])) {
-			li.className = "bg-gradient-to-b from-[#5e87b0] to-[#355f89] px-4 py-2 rounded-[30px] text-[#f8f8ff] item-click-genre-active";
+			li.className = "bg-gradient-to-b from-[#fceda7] to-[#fbef7e] px-4 py-2 rounded-[30px] text-[#333] item-click-genre-active";
 		} else {
-			li.className = "bg-gradient-to-b from-[#5e87b0] to-[#355f89] px-4 py-2 rounded-[30px] text-[#f8f8ff] item-click-genre";
+			li.className = "bg-gradient-to-b from-[#fceda7] to-[#fbef7e] px-4 py-2 rounded-[30px] text-[#333] item-click-genre";
 		}
 
 		li.setAttribute("data-genre-id", this['id']);
@@ -1301,9 +1301,9 @@ async function populateItemGenre() {
 		const li = document.createElement("li");
 
 		if (selectedTvGenreId.includes(this['id'])) {
-			li.className = "bg-gradient-to-b from-[#5e87b0] to-[#355f89] px-4 py-2 rounded-[30px] text-[#f8f8ff] item-click-genre-active";
+			li.className = "bg-gradient-to-b from-[#fceda7] to-[#fbef7e] px-4 py-2 rounded-[30px] text-[#333] item-click-genre-active";
 		} else {
-			li.className = "bg-gradient-to-b from-[#5e87b0] to-[#355f89] px-4 py-2 rounded-[30px] text-[#f8f8ff] item-click-genre";
+			li.className = "bg-gradient-to-b from-[#fceda7] to-[#fbef7e] px-4 py-2 rounded-[30px] text-[#333] item-click-genre";
 		}
 
 		li.setAttribute("data-genre-id", this['id']);

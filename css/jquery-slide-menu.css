@@ -225,7 +225,8 @@ input, textarea, select
 	transform: scale(1.08);
 }
 .item-click-genre-active {
-	background: linear-gradient(to bottom, #0d4074, #0a3058) !important;
+	background: linear-gradient(to bottom, #f7c942, #e0a800) !important;
+	color: #000 !important;
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none !important;
@@ -240,7 +241,7 @@ ul::-webkit-scrollbar {
 .btn-search:hover {
 	transform: scale(1.09);
 	transition: transform 0.3s ease-in-out;
-	background: linear-gradient(to bottom, #5688a9, #33516f);
+	background: linear-gradient(to bottom, #fbef7e, #f7c942);
 }
 /* Load More + scroll-to-top follow the yellow (Swatch E) theme */
 .load-more, #btn-scroll-top {
@@ -253,7 +254,7 @@ ul::-webkit-scrollbar {
 .btn-search-image:hover {
 	transform: scale(1.09);
 	transition: transform 0.3s ease-in-out;
-	background: linear-gradient(to bottom, #5688a9, #33516f);
+	background: linear-gradient(to bottom, #fbef7e, #f7c942);
 }
 #dropdown-model:hover {
 	transition: transform 0.3s ease-in-out;
