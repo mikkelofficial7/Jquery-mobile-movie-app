@@ -753,18 +753,18 @@ async function runReviewListHome(listOfData = [], displayType = "", page = 1) {
 		wrapper.className = `absolute ${positionClasses} text-sm z-20 rounded-sm shadow`;
 
 		const card = document.createElement("div");
-		card.className = "max-w-sm p-2 bg-[#f8f8ff] rounded-xl shadow-md space-y-1";
+		card.className = "max-w-sm p-2 bg-white/10 rounded-xl shadow-md space-y-1";
 
 		const name = document.createElement("div");
-		name.className = "text-[10px] text-gray-500";
+		name.className = "text-[10px] text-gray-400";
 		name.textContent = truncateLongTitle("@"+username, 15);
 
 		const title = document.createElement("div");
-		title.className = "text-[12px] font-semibold text-gray-800";
+		title.className = "text-[12px] font-semibold text-gray-100";
 		title.textContent = truncateLongTitle(movieTitle, 20);
 
 		const starContainer = document.createElement("div");
-		starContainer.className = "flex items-center space-x-1 text-[#121212]";
+		starContainer.className = "flex items-center space-x-1 text-[#f8f8ff]";
 
 		var rate = ratingStar == null || ratingStar == "" ? "0" : ratingStar
 		const starFull = "⭐";
@@ -1335,7 +1335,7 @@ function setGenresAndOverview(data, displayType, isDisplayOnly) {
 			a.href = isDisplayOnly ? "#" : "#find-genre";
 
 			const span = document.createElement("span");
-			span.className = "px-4 py-1 bg-[#6facd5] hover:bg-[#456f9a] text-[#121212] font-medium rounded-full text-xs shadow transition-all item-genre-tv-movie";
+			span.className = "px-4 py-1 bg-[#6facd5] hover:bg-[#456f9a] text-[#f8f8ff] font-medium rounded-full text-xs shadow transition-all item-genre-tv-movie";
 			span.setAttribute("data-genre-id", genre.id);
 			span.setAttribute("data-genre-tag", displayType);
 			span.textContent = genre.name;
@@ -1515,7 +1515,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 
 		data.production_companies.forEach(company => {
 			const li = document.createElement("li");
-			li.className = "flex items-center gap-2 mb-2 bg-[#f8f8ff] rounded-lg px-4 py-2 shadow-sm";
+			li.className = "flex items-center gap-2 mb-2 bg-white/10 rounded-lg px-4 py-2 shadow-sm";
 
 			// Create logo image if available
 			const imageUrl = company.logo_path == null
@@ -1779,7 +1779,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 
 		data.production_companies.forEach(company => {
 			const li = document.createElement("li");
-			li.className = "flex items-center gap-2 mb-2 bg-[#f8f8ff] rounded-lg px-4 py-2 shadow-sm";
+			li.className = "flex items-center gap-2 mb-2 bg-white/10 rounded-lg px-4 py-2 shadow-sm";
 
 			// Create logo image if available
 			const imageUrl = company.logo_path == null
@@ -1969,7 +1969,7 @@ function createElementReviewList(listReview, parentList, maxItem, maxCommentLeng
 			? "https://connectkaro.org/wp-content/uploads/2019/03/placeholder-profile-male-500x500.png"
 			: baseImageLoad + data.author_details.avatar_path;
 		
-		const $li = $('<li>').addClass('bg-[#f8f8ff] rounded-xl p-4 flex flex-col shadow sm:flex-row gap-4');
+		const $li = $('<li>').addClass('bg-white/10 rounded-xl p-4 flex flex-col shadow sm:flex-row gap-4');
 
 		const $img = $('<img>')
 		.attr('src', imageUrl)
@@ -1978,15 +1978,15 @@ function createElementReviewList(listReview, parentList, maxItem, maxCommentLeng
 
 		const $content = $('<div>').addClass('flex-1 w-full');
 
-		const $title = $('<h3>').addClass('text-xl font-semibold text-gray-800')
+		const $title = $('<h3>').addClass('text-xl font-semibold text-gray-100')
 		.text(data.author_details.name + " (@" + data.author_details.username + ")");
 
-		const $release = $('<p>').addClass('text-sm text-gray-500 mb-2')
+		const $release = $('<p>').addClass('text-sm text-gray-400 mb-2')
 		.text("Reviewed at " + convertIsoString(data.updated_at));
 
 		var longReview = truncateLongTitle(data.content, maxCommentLength);
 		
-		const $review = $('<p>').addClass('text-gray-700 mb-2 whitespace-pre-wrap break-words')
+		const $review = $('<p>').addClass('text-gray-300 mb-2 whitespace-pre-wrap break-words')
 		.html(longReview);
 		
 		if (addReadMoreButton && longReview.trim().endsWith("...")) {
@@ -2115,7 +2115,7 @@ function createElementDataLoading(parentName) {
 
 	// Spinner (Tailwind-style animation)
 	const spinner = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-	spinner.setAttribute("class", "animate-spin w-12 h-12 text-[#121212] mb-4");
+	spinner.setAttribute("class", "animate-spin w-12 h-12 text-[#f8f8ff] mb-4");
 	spinner.setAttribute("fill", "none");
 	spinner.setAttribute("viewBox", "0 0 24 24");
 	spinner.setAttribute("xmlns", "http://www.w3.org/2000/svg");
@@ -2138,12 +2138,12 @@ function createElementDataLoading(parentName) {
 
 	// Heading: "Loading..."
 	const heading = document.createElement("h2");
-	heading.className = "text-lg font-semibold text-[#121212]";
+	heading.className = "text-lg font-semibold text-[#f8f8ff]";
 	heading.textContent = "Loading...";
 
 	// Optional paragraph
 	const paragraph = document.createElement("p");
-	paragraph.className = "text-sm text-[#121212]";
+	paragraph.className = "text-sm text-[#f8f8ff]";
 	paragraph.textContent = "Please wait while we fetch your data.";
 
 	wrapper.appendChild(spinner);
@@ -2162,7 +2162,7 @@ function createElementDataNotFound(parentName, textTitle = "No Data Found", text
 
 	// Create SVG
 	const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-	svg.setAttribute("class", "w-16 h-16 text-[#121212] mb-4");
+	svg.setAttribute("class", "w-16 h-16 text-[#f8f8ff] mb-4");
 	svg.setAttribute("fill", "none");
 	svg.setAttribute("stroke", "currentColor");
 	svg.setAttribute("stroke-width", "1.5");
@@ -2176,11 +2176,11 @@ function createElementDataNotFound(parentName, textTitle = "No Data Found", text
 	svg.appendChild(path);
 
 	const heading = document.createElement("h2");
-	heading.className = "text-lg font-semibold text-[#121212]";
+	heading.className = "text-lg font-semibold text-[#f8f8ff]";
 	heading.textContent = textTitle;
 
 	const paragraph = document.createElement("p");
-	paragraph.className = "text-sm text-[#121212]";
+	paragraph.className = "text-sm text-[#f8f8ff]";
 	paragraph.textContent = textContent;
 
 	wrapper.appendChild(svg);

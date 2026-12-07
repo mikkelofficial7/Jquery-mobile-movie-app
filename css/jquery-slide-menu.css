@@ -3,8 +3,26 @@ html, body {
 }
 body
 {
-	background-color: #999;
+	background-color: #000;
 	font-family: Helvetica,Arial,sans-serif !important;
+}
+/* Black theme for all pages */
+html, .ui-mobile, .ui-page, .ui-mobile [data-role="page"], .ui-body-b, .ui-overlay-b, .ui-body-c, .ui-overlay-c
+{
+	background: #000 !important;
+}
+[data-role="content"]
+{
+	color: #f8f8ff;
+}
+/* Inputs keep their light background, so force dark text for readability */
+input, textarea, select
+{
+	color: #121212;
+}
+#side-menu
+{
+	background: #121212;
 }
 .ui-body-c, .ui-overlay-c, .ui-body-b, .ui-overlay-b {
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2) !important;
@@ -37,7 +55,7 @@ body
 }
 #side-menu ul li a:link, #side-menu ul li a:visited {
 	border-bottom: solid #f8f8ff 1px;
-	color: #121212;
+	color: #f8f8ff;
 	font-size: 14px;
 	text-decoration: none;
 	width: 100%;
@@ -73,7 +91,7 @@ body
 	border-style:none;
 	padding-bottom:20px;
 	font-size:14px;
-	color:#121212;
+	color:#f8f8ff;
 	text-align:center;
 	border-bottom:1px solid #f8f8ff;
 }
