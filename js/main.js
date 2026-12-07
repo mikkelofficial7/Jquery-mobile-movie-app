@@ -808,7 +808,7 @@ async function runReviewListHome(listOfData = [], displayType = "", page = 1) {
 		wrapper.className = `absolute ${positionClasses} text-sm z-20 rounded-sm shadow`;
 
 		const card = document.createElement("div");
-		card.className = "max-w-sm p-2 bg-white/10 rounded-xl shadow-md space-y-1";
+		card.className = "max-w-sm p-2 bg-white/40 rounded-xl shadow-md space-y-1";
 
 		const name = document.createElement("div");
 		name.className = "text-[10px] text-gray-400";
