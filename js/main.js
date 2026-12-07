@@ -951,15 +951,17 @@ async function runReviewDetail(reviewId) {
 
 	$.getJSON(`${baseUrlTmdb}review/${reviewId}?api_key=${apikey}`, function(data) {
 		const authorName = data.author_details.name || data.author_details.username || "Anonymous";
-		const avatarUrl = data.author_details.avatar_path == null
+
+		let avatarUrl = data.author_details.avatar_path == null
 			? defaultActorImage
 			: baseImageLoad + data.author_details.avatar_path;
+		if (avatarUrl.includes("2297419_orig.jpg")) {
+			avatarUrl = "https://connectkaro.org/wp-content/uploads/2019/03/placeholder-profile-male-500x500.png";
+		}
 
 		$("#review-detail-header-title").text(authorName + "'s All Reviews");
 		$("#review-detail-name").text(authorName);
 		$("#review-detail-poster").attr("src", avatarUrl);
-		$("#review-detail-bg").attr("src", avatarUrl);
-		$("#review-detail-banner").attr("src", avatarUrl);
 		$("#review-detail-time").text(timeAgo(data.updated_at || data.created_at));
 		$("#review-detail-rating").text(data.author_details.rating != null ? data.author_details.rating + "/10" : "No Rating");
 		$("#review-detail-content").text(data.content && data.content.length > 0 ? data.content : "No content available");

@@ -807,26 +807,22 @@
     <!-- header -->
     <div data-role="content" class="p-4 space-y-6">
       <div class="hidden topSnackbar fixed top-5 left-1/2 transform -translate-x-1/2 text-[#f8f8ff] text-sm px-4 py-2 rounded-lg shadow-lg z-50"></div>
-      <!-- Hero: same design as the Review page, repurposed for the reviewer's data -->
-      <div class="relative overflow-hidden rounded-lg shadow-lg">
-        <img id="review-detail-bg" alt="Reviewer Background" class="absolute inset-0 w-full h-full object-cover opacity-10 z-0">
-        <img id="review-detail-banner" alt="Reviewer preview" class="absolute top-0 right-0 w-full h-[340px] object-cover object-top z-0 min-[750px]:h-full min-[750px]:w-[62%]"/>
-        <div class="absolute inset-0 z-[1] bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/50 to-transparent min-[750px]:bg-gradient-to-r min-[750px]:from-[#0f0f0f] min-[750px]:via-[#0f0f0f]/70 min-[750px]:to-transparent"></div>
-
-        <div class="relative z-10 flex flex-col gap-5 px-5 pt-[200px] pb-8 min-[750px]:flex-row min-[750px]:items-center min-[750px]:gap-8 min-[750px]:px-12 min-[750px]:pt-16 min-[750px]:min-h-[460px]">
-          <img id="review-detail-poster" alt="Reviewer Avatar" class="w-28 h-28 rounded-full object-cover shadow-2xl shrink-0 min-[750px]:w-52 min-[750px]:h-52"/>
-          <div class="min-[750px]:max-w-2xl [text-shadow:0_1px_4px_rgba(0,0,0,0.85)]">
-            <h1 id="review-detail-name" class="text-3xl font-bold leading-tight mb-3 min-[750px]:text-5xl">N/A</h1>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-300 mb-3">
+      <!-- Hero: avatar beside the name (no banner background) -->
+      <div class="relative rounded-lg shadow-lg bg-[#1b1b1b] p-6">
+        <div class="flex items-center gap-5">
+          <img id="review-detail-poster" alt="Reviewer Avatar" class="w-20 h-20 sm:w-28 sm:h-28 rounded-full object-cover shadow-xl shrink-0"/>
+          <div class="min-w-0">
+            <h1 id="review-detail-name" class="text-2xl sm:text-3xl font-bold leading-tight text-[#f8f8ff]">N/A</h1>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-300 mt-1">
               <span id="review-detail-time">N/A</span>
             </div>
-            <div class="flex items-center gap-2 text-sm mb-1">
+            <div class="flex items-center gap-2 text-sm mt-1">
               <i class="fas fa-star text-yellow-400"></i>
-              <span class="font-semibold"><span id="review-detail-rating">No Rating</span></span>
+              <span class="font-semibold text-[#f8f8ff]"><span id="review-detail-rating">No Rating</span></span>
             </div>
-            <p id="review-detail-content" class="mt-3 text-sm text-gray-300 leading-relaxed max-w-2xl min-[750px]:text-base whitespace-pre-wrap">No content available</p>
           </div>
         </div>
+        <p id="review-detail-content" class="mt-4 text-sm text-gray-300 leading-relaxed whitespace-pre-wrap">No content available</p>
       </div>
     </div>
   </div>
