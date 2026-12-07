@@ -10,6 +10,7 @@ const cipherGemini = "4LLV8E6s0gD9Z1jFfIt0YmuY8oJ53OvKORJ9makgqyUed3y2Nsq6hniPRj
 const AiModel = "Google AI Studio"
 const baseImageLoad = "https://image.tmdb.org/t/p/w300_and_h450_bestv2"
 const baseBackdropLoad = "https://image.tmdb.org/t/p/w1280"
+const baseProviderLogoLoad = "https://image.tmdb.org/t/p/w92"
 const baseUrlTmdb = "https://api.themoviedb.org/3/"
 const baseUrl = "https://findyourmovi.vercel.app/"
 const getGeminiUrl = (model) =>

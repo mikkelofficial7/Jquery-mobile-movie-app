@@ -1555,6 +1555,58 @@ function setDetailHeaderTitle(title) {
 	}
 }
 
+// Watch providers (flatrate/rent/buy, deduped) shown horizontally below the
+// description, using TMDB's own watch/providers endpoint for movie or tv.
+async function runWatchProviders(id, displayType) {
+	const $wrapper = $("#item-watch-providers-wrapper");
+	const $list = $("#item-watch-providers");
+
+	$list.html("");
+	$wrapper.addClass("hidden");
+
+	const apikey = await decryptString(ciphertext, iv, password);
+
+	$.getJSON(`${baseUrlTmdb}${displayType}/${id}/watch/providers?api_key=${apikey}`, function(data) {
+		const region = data.results && data.results.US;
+		if (!region) {
+			return;
+		}
+
+		const seenProviderId = new Set();
+		const providers = [].concat(region.flatrate || [], region.rent || [], region.buy || [])
+			.filter(provider => {
+				if (seenProviderId.has(provider.provider_id)) {
+					return false;
+				}
+				seenProviderId.add(provider.provider_id);
+				return true;
+			});
+
+		if (providers.length < 1) {
+			return;
+		}
+
+		providers.forEach(provider => {
+			const logoUrl = provider.logo_path == null
+				? defaultPosterImage
+				: baseProviderLogoLoad + provider.logo_path;
+
+			const $li = $("<li>").addClass("flex-none flex flex-col items-center gap-1 w-16");
+			const $img = $("<img>")
+				.attr("src", logoUrl)
+				.attr("alt", provider.provider_name)
+				.attr("title", provider.provider_name)
+				.addClass("w-12 h-12 rounded-lg object-cover shadow");
+			const $name = $("<p>").addClass("text-[10px] text-gray-400 text-center truncate w-full").text(provider.provider_name);
+
+			$li.append($img, $name);
+			$list.append($li);
+		});
+
+		$wrapper.removeClass("hidden");
+	});
+}
+
 async function runDetailMovieData(movieId, isDisplayOnly = false) {
 	if (movieId == null) {
 		return;
@@ -1583,6 +1635,8 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 	});
 
 	const apikey = await decryptString(ciphertext, iv, password);
+
+	runWatchProviders(movieId, "movie");
 
 	$.getJSON(baseUrlTmdb+"movie/"+movieId+"/similar?api_key="+apikey+"&include_adult=true", function(data) {
 		$("#itemListSimilar").html("");
@@ -1754,10 +1808,10 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 
 		if (data?.adult) {
 			document.getElementById("item-rating-age").textContent = "Unrated (17+)";
-			document.getElementById("item-rating-age").className = "inline-block px-3 py-1 bg-red-600 text-[#f8f8ff] text-xs font-bold rounded-full";
+			document.getElementById("item-rating-age").className = "inline-block px-3 py-1 bg-red-600/40 text-[#f8f8ff] text-xs font-bold rounded-full";
 		} else {
 			document.getElementById("item-rating-age").textContent = "All Ages";
-			document.getElementById("item-rating-age").className = "inline-block px-3 py-1 bg-green-600 text-[#f8f8ff] text-xs font-bold rounded-full";
+			document.getElementById("item-rating-age").className = "inline-block px-3 py-1 bg-green-600/40 text-[#f8f8ff] text-xs font-bold rounded-full";
 		}
 
 		$("#btn-load-more-review").attr("data-ref", "movie");
@@ -1822,6 +1876,8 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 	});
 
 	const apikey = await decryptString(ciphertext, iv, password);
+
+	runWatchProviders(tvShowId, "tv");
 
 	$.getJSON(baseUrlTmdb+"tv/"+tvShowId+"/images?api_key="+apikey, function(data) {
 		const posterList = document.getElementById("item-images-alternate");
@@ -2005,10 +2061,10 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 
 		if (data?.adult) {
 			document.getElementById("item-rating-age").textContent = "Unrated (17+)";
-			document.getElementById("item-rating-age").className = "inline-block px-3 py-1 bg-red-600 text-[#f8f8ff] text-xs font-bold rounded-full";
+			document.getElementById("item-rating-age").className = "inline-block px-3 py-1 bg-red-600/40 text-[#f8f8ff] text-xs font-bold rounded-full";
 		} else {
 			document.getElementById("item-rating-age").textContent = "All Ages";
-			document.getElementById("item-rating-age").className = "inline-block px-3 py-1 bg-green-600 text-[#f8f8ff] text-xs font-bold rounded-full";
+			document.getElementById("item-rating-age").className = "inline-block px-3 py-1 bg-green-600/40 text-[#f8f8ff] text-xs font-bold rounded-full";
 		}
 
 		$("#btn-load-more-review").attr("data-ref", "tv");
