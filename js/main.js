@@ -319,8 +319,6 @@ $(document).ready(function() {
 				const areaApiKey = document.getElementById('input-api-key');
 				areaApiKey.classList.add('hidden');
 
-				toggle.classList.remove('bg-[#f7c942]')
-				toggle.classList.add('bg-[#fceda7]');
 				toggle.classList.toggle(isToggleOn);
 				dot.style.transform = 'translateX(0)';
 
@@ -341,8 +339,6 @@ $(document).ready(function() {
 				const areaApiKey = document.getElementById('input-api-key');
 				areaApiKey.classList.remove('hidden');
 
-				toggle.classList.remove('bg-[#fceda7]')
-				toggle.classList.add('bg-[#f7c942]');
 				toggle.classList.toggle(isToggleOn);
 				dot.style.transform = 'translateX(20px)';
 
