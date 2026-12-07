@@ -2275,6 +2275,30 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 				});
 			});
 		}
+
+		runCastRoles(castId, hrefMovie);
+	});
+}
+
+const maxRolesShown = 12;
+
+async function runCastRoles(castId, hrefMovie) {
+	const apikey = await decryptString(ciphertext, iv, password);
+
+	$.getJSON(baseUrlTmdb+"person/"+castId+"/movie_credits?api_key="+apikey, function(movieData) {
+		$.getJSON(baseUrlTmdb+"person/"+castId+"/tv_credits?api_key="+apikey, function(tvData) {
+			const roles = (movieData.cast || [])
+				.map(item => ({ ...item, media_type: "movie" }))
+				.concat((tvData.cast || []).map(item => ({ ...item, media_type: "tv" })))
+				.sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
+				.slice(0, maxRolesShown);
+
+			$("#cast-roles").html(roles.length > 0 ? "" : "N/A");
+
+			roles.forEach(role => {
+				createItemElementMovieTvShow("cast-roles", role, role.media_type, hrefMovie);
+			});
+		});
 	});
 }
 
