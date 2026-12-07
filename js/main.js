@@ -956,9 +956,11 @@ async function runReviewDetail(reviewId) {
 		// TMDB prefixes an already-complete external avatar URL (e.g. Gravatar)
 		// with a leading "/" instead of a normal TMDB-relative path. Prepending
 		// baseImageLoad to that would produce a broken, double-prefixed URL.
+		// No avatar at all -> same connectkaro placeholder used for reviewer
+		// avatars everywhere else in the app (review list cards).
 		let avatarUrl;
 		if (rawAvatarPath == null) {
-			avatarUrl = defaultActorImage;
+			avatarUrl = "https://connectkaro.org/wp-content/uploads/2019/03/placeholder-profile-male-500x500.png";
 		} else if (/^\/https?:\/\//i.test(rawAvatarPath)) {
 			avatarUrl = rawAvatarPath.substring(1);
 		} else {
