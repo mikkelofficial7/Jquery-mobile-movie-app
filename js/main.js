@@ -204,7 +204,8 @@ $(document).ready(function() {
 			runSeasonEpisodes(tvId, seasonNumber);
 		});
 
-		// Season episodes "Load More" -> popup showing the full episode list
+		// Season episodes "Load More" -> popup showing the full episode list,
+		// opened right below the button (not centered on screen).
 		$(document).on("click", "#btn-load-more-season-episode", function () {
 			$("#season-episode-popup-title").text(currentSeasonLabel);
 			$("#season-episode-popup-list").html("");
@@ -215,9 +216,14 @@ $(document).ready(function() {
 			});
 
 			$("#season-episode-popup").removeClass("hidden");
+
+			const popup = document.getElementById("season-episode-popup");
+			if (popup) {
+				popup.scrollIntoView({ behavior: "smooth", block: "nearest" });
+			}
 		});
 
-		$(document).on("click", "#btn-close-season-episode-popup, #season-episode-popup-backdrop", function () {
+		$(document).on("click", "#btn-close-season-episode-popup", function () {
 			$("#season-episode-popup").addClass("hidden");
 		});
 
