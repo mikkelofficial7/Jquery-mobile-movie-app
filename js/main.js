@@ -1329,7 +1329,7 @@ function setGenresAndOverview(data, displayType, isDisplayOnly) {
 
 	if (data.genres < 1) {
 		const span = document.createElement("span");
-		span.className = "px-4 py-1 bg-[#fc0404] hover:bg-[#cb0606] text-[#f8f8ff] font-medium rounded-full text-xs shadow transition-all item-genre-tv-movie-unknown";
+		span.className = "px-4 py-1 bg-[#363636] hover:bg-[#2a2a2a] text-yellow-400 font-medium rounded-full text-xs shadow transition-all item-genre-tv-movie-unknown";
 		span.textContent = "Unknown genre";
 		genreContainer.appendChild(span);
 	} else {
@@ -1338,7 +1338,7 @@ function setGenresAndOverview(data, displayType, isDisplayOnly) {
 			a.href = isDisplayOnly ? "#" : "#find-genre";
 
 			const span = document.createElement("span");
-			span.className = "px-4 py-1 bg-[#6facd5] hover:bg-[#456f9a] text-[#f8f8ff] font-medium rounded-full text-xs shadow transition-all item-genre-tv-movie";
+			span.className = "px-4 py-1 bg-[#363636] hover:bg-[#2a2a2a] text-yellow-400 font-medium rounded-full text-xs shadow transition-all item-genre-tv-movie";
 			span.setAttribute("data-genre-id", genre.id);
 			span.setAttribute("data-genre-tag", displayType);
 			span.textContent = genre.name;
@@ -1525,26 +1525,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 		}
 
 		data.production_companies.forEach(company => {
-			const li = document.createElement("li");
-			li.className = "flex items-center gap-2 mb-2 bg-white/10 rounded-lg px-4 py-2 shadow-sm";
-
-			// Create logo image if available
-			const imageUrl = company.logo_path == null
-					? defaultCompanyLogo
-					: baseImageLoad + company.logo_path;
-
-			const img = document.createElement("img");
-				img.src = imageUrl;
-				img.alt = `${company.name} Logo`;
-				img.className = "w-10 h-auto object-contain";
-				li.appendChild(img);
-
-			// Company name
-			const span = document.createElement("span");
-			span.textContent = company.name;
-			li.appendChild(span);
-
-			productionList.appendChild(li);
+			createItemElementProduction(company);
 		});
 
 		// casts
@@ -1781,26 +1762,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 		}
 
 		data.production_companies.forEach(company => {
-			const li = document.createElement("li");
-			li.className = "flex items-center gap-2 mb-2 bg-white/10 rounded-lg px-4 py-2 shadow-sm";
-
-			// Create logo image if available
-			const imageUrl = company.logo_path == null
-					? defaultCompanyLogo
-					: baseImageLoad + company.logo_path;
-
-			const img = document.createElement("img");
-				img.src = imageUrl;
-				img.alt = `${company.name} Logo`;
-				img.className = "w-10 h-auto object-contain";
-				li.appendChild(img);
-
-			// Company name
-			const span = document.createElement("span");
-			span.textContent = company.name;
-			li.appendChild(span);
-
-			productionList.appendChild(li);
+			createItemElementProduction(company);
 		});
 		
 		// casts
@@ -2097,6 +2059,28 @@ function createItemElementCast(item, displayType, hrefDestination = "#item-cast"
 	$li.append($a, "<br>", $title, $character);
 
 	$("#item-casts").append($li);
+}
+
+function createItemElementProduction(company) {
+	const logoUrl = company["logo_path"] == null
+						? defaultCompanyLogo
+						: baseImageLoad + company["logo_path"];
+
+	const $li = $("<li>")
+	.addClass("list-cast flex flex-col items-center justify-center text-center py-4");
+
+	const $img = $("<img>")
+	.addClass("poster-images-small")
+	.attr("alt", company["name"] + " Logo")
+	.attr("src", logoUrl);
+
+	const $title = $("<p>")
+	.addClass("list-item-title")
+	.html("<b>" + truncateLongTitle(company["name"], 30) + "</b>");
+
+	$li.append($img, "<br>", $title);
+
+	$("#item-production").append($li);
 }
 
 function createElementDataLoading(parentName) {

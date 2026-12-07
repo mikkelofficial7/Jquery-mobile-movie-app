@@ -166,8 +166,9 @@ input, textarea, select
 	color:#666;
 	border-radius: 8px;
 }
-/* Circular cast avatars on the redesigned movie/TV detail page */
-#item-casts .poster-images-small
+/* Circular cast avatars on the redesigned movie/TV detail page (Production House matches) */
+#item-casts .poster-images-small,
+#item-production .poster-images-small
 {
 	width: 84px;
 	height: 84px;
