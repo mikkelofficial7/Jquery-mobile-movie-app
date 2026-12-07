@@ -1983,50 +1983,75 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 	});
 }
 
+// How long ago an ISO date string was, e.g. "2 days ago". Computed client-side
+// from the review's own timestamp (TMDB doesn't provide a pre-formatted one).
+function timeAgo(dateString) {
+	if (!dateString) {
+		return "";
+	}
+
+	const diffSec = Math.floor((Date.now() - new Date(dateString).getTime()) / 1000);
+	const units = [
+		["year", 31536000], ["month", 2592000], ["day", 86400],
+		["hour", 3600], ["minute", 60]
+	];
+
+	for (const [label, secondsInUnit] of units) {
+		const value = Math.floor(diffSec / secondsInUnit);
+		if (value >= 1) {
+			return value + " " + label + (value > 1 ? "s" : "") + " ago";
+		}
+	}
+
+	return "Just now";
+}
+
 function createElementReviewList(listReview, parentList, maxItem, maxCommentLength, addReadMoreButton) {
 	const takeOnly = listReview
 					.sort(() => Math.random() - 0.5)
 					.slice(0, maxItem);
-					
+
 	takeOnly.forEach(function(data) {
 		const imageUrl = data.author_details.avatar_path == null
 			? "https://connectkaro.org/wp-content/uploads/2019/03/placeholder-profile-male-500x500.png"
 			: baseImageLoad + data.author_details.avatar_path;
-		
-		const $li = $('<li>').addClass('bg-white/10 rounded-xl p-4 flex flex-col shadow sm:flex-row gap-4');
+
+		const $li = $('<li>').addClass('bg-[#1b1b1b] rounded-xl p-4 flex gap-4 shadow');
 
 		const $img = $('<img>')
 		.attr('src', imageUrl)
 		.attr('alt', 'Reviewer Photo')
-		.addClass('w-24 h-36 object-cover rounded-lg mx-auto sm:mx-0 flex-shrink-0'); // keep image size stable
+		.addClass('w-20 h-28 sm:w-24 sm:h-32 object-cover rounded-lg flex-shrink-0');
 
-		const $content = $('<div>').addClass('flex-1 w-full');
+		const $content = $('<div>').addClass('flex-1 min-w-0');
 
-		const $title = $('<h3>').addClass('text-xl font-semibold text-gray-100')
-		.text(data.author_details.name + " (@" + data.author_details.username + ")");
+		const $name = $('<h3>').addClass('text-lg font-bold text-[#f8f8ff] truncate')
+		.text(data.author_details.name || ("@" + data.author_details.username));
 
-		const $release = $('<p>').addClass('text-sm text-gray-400 mb-2')
-		.text("Reviewed at " + convertIsoString(data.updated_at));
+		const $meta = $('<div>').addClass('flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-400 mt-1 mb-2');
+		$meta.append(
+			$('<span>').addClass('flex items-center gap-1 text-yellow-400 font-semibold').html(
+				'<i class="fas fa-star"></i> ' + (data.author_details.rating != null ? data.author_details.rating + "/10" : "No Rating")
+			),
+			$('<span>').text('by ' + (data.author_details.username || "Anonymous")),
+			$('<span>').text("•"),
+			$('<span>').text(timeAgo(data.updated_at))
+		);
 
 		var longReview = truncateLongTitle(data.content, maxCommentLength);
-		
-		const $review = $('<p>').addClass('text-gray-300 mb-2 whitespace-pre-wrap break-words')
+
+		const $review = $('<p>').addClass('text-gray-300 text-sm whitespace-pre-wrap break-words')
 		.html(longReview);
-		
+
 		if (addReadMoreButton && longReview.trim().endsWith("...")) {
 			$review.append(
 				$('<span>').text(data.content).addClass('hidden review-full-text'),
-				$('<span>').text('Read more').addClass('text-blue-500 hover:underline cursor-pointer ml-2 mr-5 review-read-more')
+				$('<span>').addClass('text-yellow-400 hover:underline cursor-pointer ml-1 font-semibold whitespace-nowrap review-read-more')
+					.html('Read More <i class="fas fa-chevron-right text-xs"></i>')
 			)
 		}
 
-		const $stars = $('<div>').addClass('text-black-500 flex items-center gap-2');
-		$stars.append(
-			$('<span>').text('⭐'),
-			$('<span>').text(data.author_details.rating+"/10" ?? 'No Rating')
-		);
-
-		$content.append($title, $stars, $release, $review);
+		$content.append($name, $meta, $review);
 		$li.append($img, $content);
 
 		$(parentList).append($li);
