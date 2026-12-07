@@ -11,6 +11,7 @@ var currentPageTopRated = 1;
 var currentPagePopular = 1;
 var currentPageNowPlaying = 1;
 var currentPageSearch = 1;
+var currentPageSearchActor = 1;
 var currentPageGenreSearch= 1;
 var tv_currentPageNowPlaying = 1;
 var tv_currentPagePopular = 1;
@@ -302,8 +303,34 @@ $(document).ready(function() {
 			} else {
 				const loadMoreSection = document.getElementById('load-more-section-search');
 				loadMoreSection.classList.add('hidden');
-			
+
 				showSnackBar(2500, "Keyword cannot be empty!", "#fc0404")
+			}
+		});
+
+		// SEARCH ACTOR (same as Search, but plain text search only — no Ask AI toggle)
+		let searchActorKeyword = "";
+
+		$(document).on("click", ".btn-search-actor", function () {
+			currentPageSearchActor = 1;
+			searchActorKeyword = $("#et-search-actor").val();
+
+			if (searchActorKeyword != "") {
+				runSearchActorList(currentPageSearchActor, searchActorKeyword);
+			} else {
+				document.getElementById('load-more-section-search-actor').classList.add('hidden');
+				showSnackBar(2500, "Keyword cannot be empty!", "#fc0404");
+			}
+		});
+
+		$(document).on("click", "#btn-load-more-search-actor", function () {
+			currentPageSearchActor += 1;
+
+			if (searchActorKeyword != "") {
+				runSearchActorList(currentPageSearchActor, searchActorKeyword);
+			} else {
+				document.getElementById('load-more-section-search-actor').classList.add('hidden');
+				showSnackBar(2500, "Keyword cannot be empty!", "#fc0404");
 			}
 		});
 
@@ -1119,6 +1146,70 @@ async function runSearchList(currentPage, keyword, totalMovieFound, totalTvFound
 		const loadMoreSection = document.getElementById('load-more-section-search');
 		loadMoreSection.classList.add('hidden');
 	}
+}
+
+async function runSearchActorList(currentPage, keyword) {
+	const apikey = await decryptString(ciphertext, iv, password);
+
+	const url = `${baseUrlTmdb}search/person?page=${currentPage}&query=${keyword}&api_key=${apikey}&include_adult=true`;
+
+	$.getJSON(url, function(data) {
+		if (currentPage < 2) {
+			$("#actorListSearch").html("");
+		}
+
+		if (data.results.length < 1 && currentPage < 2) {
+			createElementDataNotFound("#actorListSearch", "No Actor Found");
+		} else {
+			$("#actorListSearch").addClass("grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-2");
+
+			data.results.forEach(item => {
+				createActorSearchItem(item);
+			});
+		}
+
+		const loadMoreSection = document.getElementById('load-more-section-search-actor');
+		if (data.results.length > 0) {
+			loadMoreSection.classList.remove('hidden');
+		} else {
+			loadMoreSection.classList.add('hidden');
+		}
+	});
+}
+
+function createActorSearchItem(item) {
+	const photoCast = item["profile_path"] == null
+						? defaultPosterImage
+						: baseImageLoad + item["profile_path"];
+
+	const $li = $("<li>")
+	.addClass("list-cast flex flex-col items-center justify-center text-center py-4")
+	.attr("data-ref", "cast")
+	.attr("data-slug", item["id"]);
+
+	const $a = $("<a>").attr("href", "#item-cast");
+
+	const $img = $("<img>")
+	.addClass("poster-images-small")
+	.attr("alt", "Poster")
+	.attr("src", photoCast);
+
+	const $title = $("<p>")
+	.addClass("list-item-title")
+	.html("<b>" + truncateLongTitle(item["name"], 30) + "</b>");
+
+	const knownFor = (item["known_for"] || [])
+		.map(known => known["title"] || known["name"])
+		.filter(name => name)
+		.slice(0, 2)
+		.join(", ");
+
+	const $knownFor = $("<p>").text(knownFor ? "Known for " + knownFor : "");
+
+	$a.append($img);
+	$li.append($a, "<br>", $title, $knownFor);
+
+	$("#actorListSearch").append($li);
 }
 
 var selectedMovieGenreId = []

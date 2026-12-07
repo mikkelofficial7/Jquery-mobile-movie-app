@@ -45,6 +45,9 @@
     <li id = "item" class="menu-item">
       <a href="#search" data-transition="none"><i class="fas fa-search"></i> Search</a>
     </li>
+    <li id = "item" class="menu-item">
+      <a href="#search-actor" data-transition="none"><i class="fas fa-search"></i> Search (Actor)</a>
+    </li>
     <li id = "item" class="menu-item"><a href="#now-playing" data-transition="none"><i class="fas fa-film"></i> Now Playing</a></li>
     <li id = "item" class="menu-item"><a href="#upcoming" data-transition="none"><i class="fas fa-film"></i> Upcoming</a></li>
     <li id = "item" class="menu-item"><a href="#popular" data-transition="none"><i class="fas fa-film"></i> Popular</a></li>
@@ -421,8 +424,59 @@
                 Load More
               </div>
           </div>
-        </div>    
+        </div>
       </div>
+  </div>
+
+  <!-- Search Actor -->
+  <div data-role="page" id="search-actor" data-url="search-actor" data-title="MoviSnap | Search Actor" data-theme="b" class="pages">
+    <!-- header -->
+    <div class="app-header sticky top-0 z-50 w-full bg-gradient-to-b from-[#fceda7] to-[#fbef7e] shadow-lg backdrop-blur-lg">
+      <div class="flex items-center justify-between px-4 py-3 mx-auto">
+        <a href="#" class="showMenu text-[#f8f8ff] p-2 rounded-md hover:bg-[#f8f8ff]/10 transition duration-300">
+          <i class="fas fa-bars text-[#f8f8ff]"></i>
+        </a>
+        <h1 class="text-[#f8f8ff] text-lg font-bold tracking-wide text-center flex-1">Search by Actor</h1>
+        <div class="btn-share flex items-center gap-1 text-[#f8f8ff] cursor-pointer p-2 rounded-md hover:bg-[#f8f8ff]/10 transition duration-300">
+          <i class="fas fa-share-nodes"></i>
+          <span class="text-sm">Share</span>
+        </div>
+      </div>
+    </div>
+    <!-- header -->
+    <div data-role="content" class="relative min-h-screen overflow-hidden backdrop-blur-sm">
+      <div class="z-10 flex flex-col items-center justify-center w-full opacity-100">
+        <div class="w-full opacity-100 flex justify-center">
+          <div class="flex flex-col items-center w-full max-w-5xl ms-4 me-4 mt-5">
+            <div id="layout-search-actor" class="flex w-full rounded-md overflow-hidden border-0 bg-[#f8f8ff]">
+              <input
+                type="text"
+                autocomplete="off"
+                maxlength="200"
+                class="resize-none w-full px-4 py-4 text-base rounded-tl-md rounded-bl-md outline-none border border-[#f8f8ff] text-[#121212] focus:border-[#f7c942] focus:outline-none focus:bg-[#E3D1A3] focus:placeholder-[#6b6b6b] focus:text-[#121212] transition-all"
+                id="et-search-actor"
+                placeholder="Search actor or actress name..."
+                data-role="none"/>
+              <button
+                type="submit"
+                data-role="none"
+                class="w-[120px] bg-gradient-to-b from-[#fceda7] to-[#fbef7e] text-[#333] px-3 py-3 btn-search-actor"
+                aria-label="Search button">
+                Search
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="hidden topSnackbar fixed top-5 left-1/2 transform -translate-x-1/2 text-white text-sm px-4 py-2 rounded-lg shadow-lg z-50"></div>
+        <ul id="actorListSearch" class="relative z-10 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-2 justify-center pb-10">
+        </ul>
+        <div id="load-more-section-search-actor" class="w-full m-5 hidden">
+          <div id="btn-load-more-search-actor" class="w-full bg-gradient-to-b from-[#fceda7] to-[#fbef7e] text-[#333] py-3 rounded-lg text-center font-semibold transition-all duration-300 cursor-pointer load-more">
+            Load More
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Find Genre -->
