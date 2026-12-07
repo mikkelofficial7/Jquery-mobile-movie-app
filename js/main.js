@@ -204,6 +204,23 @@ $(document).ready(function() {
 			runSeasonEpisodes(tvId, seasonNumber);
 		});
 
+		// Season episodes "Load More" -> popup showing the full episode list
+		$(document).on("click", "#btn-load-more-season-episode", function () {
+			$("#season-episode-popup-title").text(currentSeasonLabel);
+			$("#season-episode-popup-list").html("");
+
+			const fallbackStillUrl = getFallbackStillUrl(currentSeasonEpisodes);
+			currentSeasonEpisodes.forEach(episode => {
+				createEpisodeItem(episode, fallbackStillUrl, "#season-episode-popup-list");
+			});
+
+			$("#season-episode-popup").removeClass("hidden");
+		});
+
+		$(document).on("click", "#btn-close-season-episode-popup, #season-episode-popup-backdrop", function () {
+			$("#season-episode-popup").addClass("hidden");
+		});
+
 		// SCROLL TO TOP + fade the header while scrolling (opacity down to 0.3)
 		$(window).on("scroll", function () {
 			const st = $(window).scrollTop();
@@ -1816,6 +1833,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 		$("#item-season").html("");
 		$("#season-episode-wrapper").addClass("hidden");
 		$("#season-episode-list").html("");
+		$("#season-episode-popup").addClass("hidden");
 
 		document.getElementById("item-revenue").textContent =
 		data.revenue ? `$${data.revenue.toLocaleString()}` : "N/A";
@@ -2144,9 +2162,13 @@ function formatRuntime(minutes) {
 	return mins + " min";
 }
 
-function createEpisodeItem(episode) {
+const maxEpisodesShown = 5;
+let currentSeasonEpisodes = [];
+let currentSeasonLabel = "";
+
+function createEpisodeItem(episode, fallbackStillUrl, targetListId = "#season-episode-list") {
 	const stillUrl = episode.still_path == null
-		? defaultPosterImage
+		? (fallbackStillUrl || defaultPosterImage)
 		: baseStillLoad + episode.still_path;
 
 	const $li = $("<li>").addClass("flex items-center gap-4 bg-white/5 rounded-xl p-2 sm:p-3");
@@ -2167,7 +2189,12 @@ function createEpisodeItem(episode) {
 		.text(formatRuntime(episode.runtime));
 
 	$li.append($img, $content, $runtime);
-	$("#season-episode-list").append($li);
+	$(targetListId).append($li);
+}
+
+function getFallbackStillUrl(episodes) {
+	const firstAvailableStill = episodes.find(episode => episode.still_path != null);
+	return firstAvailableStill ? baseStillLoad + firstAvailableStill.still_path : null;
 }
 
 async function runSeasonEpisodes(tvShowId, seasonNumber) {
@@ -2176,17 +2203,28 @@ async function runSeasonEpisodes(tvShowId, seasonNumber) {
 	$("#season-episode-wrapper").removeClass("hidden");
 	$("#season-detail-title").text("Loading...");
 	$("#season-episode-list").html("");
+	$("#load-more-season-episode").addClass("hidden");
+	$("#season-episode-popup").addClass("hidden");
 
 	$.getJSON(`${baseUrlTmdb}tv/${tvShowId}/season/${seasonNumber}?api_key=${apikey}`, function(data) {
 		const episodes = data.episodes || [];
 
+		currentSeasonEpisodes = episodes;
+		currentSeasonLabel = data.name || ("Season " + seasonNumber);
+
 		$("#season-detail-title").text(
-			(data.name || "Season " + seasonNumber) + " (" + episodes.length + " Episode" + (episodes.length === 1 ? "" : "s") + ")"
+			currentSeasonLabel + " (" + episodes.length + " Episode" + (episodes.length === 1 ? "" : "s") + ")"
 		);
 
-		episodes.forEach(episode => {
-			createEpisodeItem(episode);
+		const fallbackStillUrl = getFallbackStillUrl(episodes);
+
+		episodes.slice(0, maxEpisodesShown).forEach(episode => {
+			createEpisodeItem(episode, fallbackStillUrl, "#season-episode-list");
 		});
+
+		if (episodes.length > maxEpisodesShown) {
+			$("#load-more-season-episode").removeClass("hidden");
+		}
 	});
 }
 
