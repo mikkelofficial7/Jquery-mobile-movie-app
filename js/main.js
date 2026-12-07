@@ -16,6 +16,34 @@ var tv_currentPageNowPlaying = 1;
 var tv_currentPagePopular = 1;
 var tv_currentPageTopRated = 1;
 var currentPageReview = 1;
+let bannerAutoCycleInterval = null;
+
+// Cycles #item-banner through the given backdrop images every 3s, forever,
+// starting after startIndex. Restarting (e.g. on manual thumbnail click or a
+// fresh detail page load) always clears the previous interval first so they
+// never stack up.
+function startBannerAutoCycle(images, startIndex = 0) {
+	clearInterval(bannerAutoCycleInterval);
+	bannerAutoCycleInterval = null;
+
+	if (!images || images.length < 2) {
+		return;
+	}
+
+	let index = startIndex;
+	bannerAutoCycleInterval = setInterval(() => {
+		index = (index + 1) % images.length;
+		const path = images[index].file_path;
+		const imageUrl = path ? baseBackdropLoad + path : defaultPosterImage;
+		$("#item-banner").attr("src", imageUrl);
+	}, 3000);
+}
+
+// Stop the cycle whenever the user navigates away from the detail page.
+$(document).on("pagebeforechange", function () {
+	clearInterval(bannerAutoCycleInterval);
+	bannerAutoCycleInterval = null;
+});
 
 // On the standalone detail page (detail/index.html) router.js is not loaded, so
 // provide a no-op AppRouter so shared handlers in this file stay safe there.
@@ -1211,7 +1239,7 @@ async function runSelectedGenreMovie(index) {
 
 			if (data.results.length < 1 && currentPage < 2) {
 				$("#GenreListSearch").addClass("grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2");
-				$("#GenreListSearch").append("<li class='flex justify-center'>Data not found</li>");
+				$("#GenreListSearch").append("<li class='flex justify-center'>No movie available</li>");
 			}
 
 			if (data.results.length > 0) {
@@ -1300,7 +1328,7 @@ async function runSelectedGenreTv(index) {
 
 			if (data.results.length < 1 && currentPage < 2) {
 				$("#GenreListSearch").removeClass("grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2");
-				$("#GenreListSearch").append("<li class='flex justify-center'>Data not found</li>");
+				$("#GenreListSearch").append("<li class='flex justify-center'>No TV show available</li>");
 			}
 
 			if (data.results.length > 0) {
@@ -1440,6 +1468,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 			: defaultPosterImage;
 
 			$("#item-banner").attr("src", imageUrl);
+			startBannerAutoCycle(backdropImages, index);
 		}
 	});
 
@@ -1464,6 +1493,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 			posterList.innerHTML = "";
 
 			backdropImages = data.backdrops;
+			startBannerAutoCycle(backdropImages);
 			data.backdrops.forEach((data, index) => {
 				const imageUrl = data.file_path == null
 					? defaultPosterImage
@@ -1677,6 +1707,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 			: defaultPosterImage;
 
 			$("#item-banner").attr("src", imageUrl);
+			startBannerAutoCycle(backdropImages, index);
 		}
 	});
 
@@ -1687,6 +1718,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 			posterList.innerHTML = "";
 
 			backdropImages = data.backdrops;
+			startBannerAutoCycle(backdropImages);
 			data.backdrops.forEach(data => {
 				const imageUrl = data.file_path == null
 					? defaultPosterImage
