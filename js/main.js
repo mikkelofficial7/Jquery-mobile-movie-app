@@ -141,13 +141,18 @@ $(document).ready(function() {
 			runDetailCastData(currentActiveDetailId);
 		});
 
-		// SCROLL TO TOP
+		// SCROLL TO TOP + fade the header while scrolling (opacity down to 0.3)
 		$(window).on("scroll", function () {
-			if ($(window).scrollTop() > 300) {
+			const st = $(window).scrollTop();
+
+			if (st > 300) {
 				$("#btn-scroll-top").removeClass("hidden");
 			} else {
 				$("#btn-scroll-top").addClass("hidden");
 			}
+
+			// Opaque at the top, fading to a minimum opacity of 0.3 as you scroll.
+			$(".app-header").css("opacity", Math.max(0.3, 1 - st / 300));
 		});
 
 		$(document).on("click", "#btn-scroll-top", function () {
