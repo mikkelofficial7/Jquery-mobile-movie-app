@@ -1125,7 +1125,15 @@ function updateGenreSearchTitle() {
 		.filter(genre => genre != null)
 		.map(genre => genre.name);
 
-	$title.removeClass("hidden").text(`Here are ${displayType} with ${names.join(", ")}`);
+	const maxGenresShown = 4;
+	let genreText = names.join(", ");
+
+	if (names.length > maxGenresShown) {
+		const remaining = names.length - maxGenresShown;
+		genreText = `${names.slice(0, maxGenresShown).join(", ")} and ${remaining} more`;
+	}
+
+	$title.removeClass("hidden").text(`Here are ${displayType} with ${genreText}`);
 }
 
 async function runMovieGenreList() {	
