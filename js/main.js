@@ -35,7 +35,7 @@ function startBannerAutoCycle(images, startIndex = 0) {
 	bannerAutoCycleInterval = setInterval(() => {
 		index = (index + 1) % images.length;
 		const path = images[index].file_path;
-		const imageUrl = path ? baseBackdropLoad + path : defaultPosterImage;
+		const imageUrl = path ? baseBackdropLoad + path : defaultMovieImage;
 		$("#item-banner").attr("src", imageUrl);
 	}, 3000);
 }
@@ -560,7 +560,7 @@ async function runMovieTrendingTodayList() {
 
 			data.results.forEach(data => {
 				const imageUrl = data.poster_path == null
-						? defaultPosterImage
+						? defaultMovieImage
 						: baseImageLoad + data.poster_path;
 				
 				const slide = document.createElement("div");
@@ -629,7 +629,7 @@ async function runTvTrendingTodayList() {
 
 			data.results.forEach(data => {
 				const imageUrl = data.poster_path == null
-						? defaultPosterImage
+						? defaultMovieImage
 						: baseImageLoad + data.poster_path;
 				
 				const slide = document.createElement("div");
@@ -692,7 +692,7 @@ async function runCastTrendingTodayList() {
 
 			data.results.forEach(data => {
 				const imageUrl = data.profile_path == null
-						? defaultPosterImage
+						? defaultActorImage
 						: baseImageLoad + data.profile_path;
 				
 				const slide = document.createElement("div");
@@ -893,10 +893,10 @@ async function openReviewHeader(id = "", displayType = "") {
 	$.getJSON(`${baseUrlTmdb}${displayType}/${id}?api_key=${apikey}`, function(data) {
 		const title = data.title || data.name || "N/A";
 		const posterUrl = data.poster_path == null
-			? defaultPosterImage
+			? defaultMovieImage
 			: baseImageLoad + data.poster_path;
 		const bannerUrl = data.backdrop_path == null
-			? defaultPosterImage
+			? defaultMovieImage
 			: baseBackdropLoad + data.backdrop_path;
 		const releaseDate = data.release_date || data.first_air_date;
 
@@ -1230,7 +1230,7 @@ async function runSearchActorList(currentPage, keyword) {
 
 function createActorSearchItem(item) {
 	const photoCast = item["profile_path"] == null
-						? defaultPosterImage
+						? defaultActorImage
 						: baseImageLoad + item["profile_path"];
 
 	const $li = $("<li>")
@@ -1618,7 +1618,7 @@ async function runWatchProviders(id, displayType) {
 
 		providers.forEach(provider => {
 			const logoUrl = provider.logo_path == null
-				? defaultPosterImage
+				? defaultMovieImage
 				: baseProviderLogoLoad + provider.logo_path;
 
 			const $li = $("<li>").addClass("flex-none flex flex-col items-center gap-1 w-16");
@@ -1657,7 +1657,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 			const selectedPath = backdropImages[index].file_path;
 			const imageUrl = selectedPath
 			? baseBackdropLoad + selectedPath
-			: defaultPosterImage;
+			: defaultMovieImage;
 
 			$("#item-banner").attr("src", imageUrl);
 			startBannerAutoCycle(backdropImages, index);
@@ -1690,7 +1690,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 			startBannerAutoCycle(backdropImages);
 			data.backdrops.forEach((data, index) => {
 				const imageUrl = data.file_path == null
-					? defaultPosterImage
+					? defaultMovieImage
 					: baseImageLoad + data.file_path;
 
 			const li = document.createElement("li");
@@ -1761,7 +1761,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 		setGenresAndOverview(data, "movie", isDisplayOnly);
 
 		const imageUrl = data.poster_path == null
-					? defaultPosterImage
+					? defaultMovieImage
 					: baseImageLoad + data.poster_path;
 
 		document.getElementById("item-title").textContent = data.title;
@@ -1771,7 +1771,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 		document.getElementById("item-poster").src = imageUrl;
 
 		const backdropUrl = data.backdrop_path == null
-					? defaultPosterImage
+					? defaultMovieImage
 					: baseBackdropLoad + data.backdrop_path;
 
 		document.getElementById("item-banner").src = backdropUrl;
@@ -1856,7 +1856,7 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 		if (dataId.imdb_id !== null) {
 			$.getJSON(baseUrlTmdb+"find/"+dataId.imdb_id+"?api_key="+apikey+"&external_source=imdb_id", function(data) {
 				const imageUrl = data.movie_results[0].poster_path == null
-						? defaultPosterImage
+						? defaultMovieImage
 						: baseImageLoad + data.movie_results[0].poster_path;
 
 				document.getElementById("item-title").textContent = data.movie_results[0].title;
@@ -1900,7 +1900,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 			const selectedPath = backdropImages[index].file_path;
 			const imageUrl = selectedPath
 			? baseBackdropLoad + selectedPath
-			: defaultPosterImage;
+			: defaultMovieImage;
 
 			$("#item-banner").attr("src", imageUrl);
 			startBannerAutoCycle(backdropImages, index);
@@ -1919,7 +1919,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 			startBannerAutoCycle(backdropImages);
 			data.backdrops.forEach(data => {
 				const imageUrl = data.file_path == null
-					? defaultPosterImage
+					? defaultMovieImage
 					: baseImageLoad + data.file_path;
 
 			const li = document.createElement("li");
@@ -2004,7 +2004,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 		setGenresAndOverview(data, "tv", isDisplayOnly);
 
 		const imageUrl = data.poster_path == null
-						? defaultPosterImage
+						? defaultMovieImage
 						: baseImageLoad + data.poster_path;
 
 		document.getElementById("item-title").textContent = data.name;
@@ -2014,7 +2014,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 		document.getElementById("item-poster").src = imageUrl;
 
 		const backdropUrl = data.backdrop_path == null
-					? defaultPosterImage
+					? defaultMovieImage
 					: baseBackdropLoad + data.backdrop_path;
 
 		document.getElementById("item-banner").src = backdropUrl;
@@ -2110,7 +2110,7 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 		if(dataId.imdb_id !== null) {
 			$.getJSON(baseUrlTmdb+"find/"+dataId.imdb_id+"?api_key="+apikey+"&external_source=imdb_id", function(data) {
 				const imageUrl = data.tv_results[0].poster_path == null
-						? defaultPosterImage
+						? defaultMovieImage
 						: baseImageLoad + data.tv_results[0].poster_path;
 
 				document.getElementById("item-title").textContent = data.tv_results[0].name;
@@ -2168,7 +2168,7 @@ let currentSeasonLabel = "";
 
 function createEpisodeItem(episode, fallbackStillUrl, targetListId = "#season-episode-list") {
 	const stillUrl = episode.still_path == null
-		? (fallbackStillUrl || defaultPosterImage)
+		? (fallbackStillUrl || defaultMovieImage)
 		: baseStillLoad + episode.still_path;
 
 	const $li = $("<li>").addClass("flex items-center gap-4 bg-white/5 rounded-xl p-2 sm:p-3");
@@ -2238,7 +2238,7 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 
 	$.getJSON(baseUrlTmdb+"person/"+castId+"?api_key="+apikey, function(data) {
 		const imageUrl = data.profile_path == null
-						? defaultPosterImage
+						? defaultActorImage
 						: baseImageLoad + data.profile_path;
 
 		let birthAndDeathDay = "N/A";
@@ -2258,7 +2258,7 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 		if (data.imdb_id != null) {
 			$.getJSON(baseUrlTmdb+"find/"+data.imdb_id+"?api_key="+apikey+"&external_source=imdb_id", function(dataImdb) {
 				const imageUrl = dataImdb.person_results[0].profile_path == null
-						? defaultPosterImage
+						? defaultActorImage
 						: baseImageLoad + dataImdb.person_results[0].profile_path;
 
 				document.getElementById("cast-poster").src = imageUrl;
@@ -2373,7 +2373,7 @@ function createElementReviewHome() {
 
 function createItemElementMovieTvShow(parentName, item, displayType, hrefDestination = "#item-detail") {
 	const imageUrl = item['poster_path'] == null
-					? defaultPosterImage
+					? defaultMovieImage
 					: baseImageLoad + item['poster_path'];
 					
 	const name = item['title'] || item['name'];
@@ -2422,7 +2422,7 @@ function createItemElementMovieTvShow(parentName, item, displayType, hrefDestina
 
 function createItemElementCast(item, displayType, hrefDestination = "#item-cast") {
 	const photoCast = item["profile_path"] == null
-						? defaultPosterImage
+						? defaultActorImage
 						: baseImageLoad + item["profile_path"];
 
 	const $li = $("<li>")
