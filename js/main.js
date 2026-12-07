@@ -36,11 +36,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 $(document).ready(function() {	
-	const starInterval = setInterval(() => {
-		const star = document.getElementById("starIcon");
-		if (!star) { clearInterval(starInterval); return; }
-		star.classList.toggle("opacity-0");
-	}, 500);
 
 	loadEnvKeys().then(() => {
 		autoScroll("item-movie-trending-today")

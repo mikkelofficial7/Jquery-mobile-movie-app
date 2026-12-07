@@ -22,7 +22,7 @@ input, textarea, select
 }
 #side-menu
 {
-	background: #121212;
+	background: linear-gradient(to bottom, #fceda7, #fbef7e);
 }
 .app-header
 {
@@ -64,7 +64,7 @@ input, textarea, select
 	margin: 0px 0;
 }
 #side-menu ul li a:link, #side-menu ul li a:visited {
-	color: #f8f8ff;
+	color: #000;
 	font-size: 14px;
 	text-decoration: none;
 	width: 100%;
@@ -72,15 +72,15 @@ input, textarea, select
 	padding: 10px 0px 10px 10px;
 }
 #side-menu ul li a:hover, #side-menu ul li a:active {
-	background-color: #6facd5;
+	background-color: #f7c942;
 }
 
 #side-menu ul li a:hover, #side-menu ul li a:active {
-	background-color: #6facd5;
+	background-color: #f7c942;
 }
 
 #side-menu ul .active {
-	background-color: #6facd5;
+	background-color: #f7c942;
 }
 
 #side-menu ul li a:hover span.icon {
@@ -100,7 +100,7 @@ input, textarea, select
 	border-style:none;
 	padding-bottom:20px;
 	font-size:14px;
-	color:#f8f8ff;
+	color:#000;
 	text-align:center;
 }
 .pic
