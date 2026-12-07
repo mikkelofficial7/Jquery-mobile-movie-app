@@ -175,6 +175,15 @@ input, textarea, select
 	border-radius: 9999px;
 	object-fit: cover;
 }
+/* Production logos: center-fit (not cropped) since many are transparent wordmarks */
+#item-production .poster-images-small
+{
+	object-fit: contain;
+	object-position: center;
+	background: #fff;
+	padding: 8px;
+	box-sizing: border-box;
+}
 /* Feather the detail banner image edges so it blends softly into the page */
 #item-banner
 {
