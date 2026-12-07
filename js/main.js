@@ -160,6 +160,27 @@ $(document).ready(function() {
 			setTimeout(function () { window.scrollTo(0, 0); }, 0);
 		});
 
+		// REVIEW PAGE: "See Detail" button beside the movie/TV title
+		$(document).on("click", "#btn-review-see-detail", function () {
+			var id = $("#btn-load-more-all-review").attr("data-slug");
+			var displayType = $("#btn-load-more-all-review").attr("data-ref");
+
+			if (!id || !displayType) {
+				return;
+			}
+
+			if (displayType == "tv") {
+				AppRouter.setDetail("tv", id);
+				runDetailTvShowData(id);
+			} else if (displayType == "movie") {
+				AppRouter.setDetail("movie", id);
+				runDetailMovieData(id);
+			}
+
+			AppRouter.go("item-detail");
+			setTimeout(function () { window.scrollTo(0, 0); }, 0);
+		});
+
 		// CAST DETAIL PART
 
 		$(document).on("click", ".list-cast", function () {

@@ -436,7 +436,7 @@
         <a href="#" class="showMenu text-[#f8f8ff] p-2 rounded-md hover:bg-[#f8f8ff]/10 transition duration-300">
           <i class="fas fa-bars text-[#f8f8ff]"></i>
         </a>
-        <h1 class="text-[#f8f8ff] text-lg font-bold tracking-wide text-center flex-1">Search by Actor</h1>
+        <h1 class="text-[#f8f8ff] text-lg font-bold tracking-wide text-center flex-1">Search by Actor/Actress</h1>
         <div class="btn-share flex items-center gap-1 text-[#f8f8ff] cursor-pointer p-2 rounded-md hover:bg-[#f8f8ff]/10 transition duration-300">
           <i class="fas fa-share-nodes"></i>
           <span class="text-sm">Share</span>
@@ -738,7 +738,13 @@
         <div class="relative z-10 flex flex-col gap-5 px-5 pt-[200px] pb-8 min-[750px]:flex-row min-[750px]:items-center min-[750px]:gap-8 min-[750px]:px-12 min-[750px]:pt-16 min-[750px]:min-h-[460px]">
           <img id="review-movie-poster" alt="Movie Poster" class="w-28 rounded-xl shadow-2xl shrink-0 min-[750px]:w-52"/>
           <div class="min-[750px]:max-w-2xl [text-shadow:0_1px_4px_rgba(0,0,0,0.85)]">
-            <h1 id="review-movie-title" class="text-3xl font-bold leading-tight mb-3 min-[750px]:text-5xl">N/A</h1>
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <h1 id="review-movie-title" class="text-3xl font-bold leading-tight min-[750px]:text-5xl">N/A</h1>
+              <button id="btn-review-see-detail" type="button" data-role="none"
+                  class="shrink-0 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full bg-[#363636] text-yellow-400 hover:bg-[#2a2a2a] transition-all whitespace-nowrap">
+                See Detail
+              </button>
+            </div>
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-300 mb-3">
               <span id="review-movie-release">N/A</span>
             </div>
