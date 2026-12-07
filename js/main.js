@@ -200,21 +200,9 @@ $(document).ready(function() {
 
 			var id = $(this).attr("data-slug");
 			var displayType = $(this).attr("data-ref");
-			var itemPoster = $(this).attr("data-image");
-			var title = $(this).attr("data-title-name");
 
 			AppRouter.setReview(displayType, id);
-
-			const imageUrl = itemPoster == null
-							? defaultPosterImage
-							: baseImageLoad + itemPoster;
-
-			$("#review-movie-title").text(title);
-			$("#review-movie-poster").attr("src", imageUrl);
-			$("#review-movie-poster-bg").attr("src", imageUrl);
-
-			$("#btn-load-more-all-review").attr("data-ref", displayType);
-			$("#btn-load-more-all-review").attr("data-slug", id);
+			openReviewHeader(id, displayType);
 
 			$("#review-list").html("");
 			$("#load-more-all-review").removeClass("hidden");
@@ -226,22 +214,10 @@ $(document).ready(function() {
 
 			var id = $(this).attr("data-slug");
 			var displayType = $(this).attr("data-ref");
-			var itemPoster = $(this).attr("data-image");
-			var title = $(this).attr("data-title-name");
 
 			AppRouter.setReview(displayType, id);
+			openReviewHeader(id, displayType);
 
-			const imageUrl = itemPoster == null
-							? defaultPosterImage
-							: baseImageLoad + itemPoster;
-
-			$("#review-movie-title").text(title);
-			$("#review-movie-poster").attr("src", imageUrl);
-			$("#review-movie-poster-bg").attr("src", imageUrl);
-
-			$("#btn-load-more-all-review").attr("data-ref", displayType);
-			$("#btn-load-more-all-review").attr("data-slug", id);
-			
 			$("#review-list").html("");
 			$("#load-more-all-review").removeClass("hidden");
 			runReviewList(id, displayType, "#review-list", currentPageReview, 50, 250, true, (listReview) => {})
@@ -825,9 +801,11 @@ async function runReviewList(id = "", displayType = "", parentList = "", page = 
 	});
 }
 
-// Fills the review page header (poster + title). Used on a cold deep link /
-// refresh of /review/{type}/{id}, where the in-app click handler never ran.
-async function runReviewHeader(id = "", displayType = "") {
+// Fills the review page hero (banner + poster + title/release/genre/rating/
+// overview), same design as the movie/TV detail page. Used by every path that
+// opens the review page (clicking a review card, "See More Reviews", and a
+// cold deep link / refresh of /review/{type}/{id}).
+async function openReviewHeader(id = "", displayType = "") {
 	if (id == "" || displayType == "") {
 		return;
 	}
@@ -836,14 +814,34 @@ async function runReviewHeader(id = "", displayType = "") {
 
 	$.getJSON(`${baseUrlTmdb}${displayType}/${id}?api_key=${apikey}`, function(data) {
 		const title = data.title || data.name || "N/A";
-		const imageUrl = data.poster_path == null
+		const posterUrl = data.poster_path == null
 			? defaultPosterImage
 			: baseImageLoad + data.poster_path;
+		const bannerUrl = data.backdrop_path == null
+			? defaultPosterImage
+			: baseBackdropLoad + data.backdrop_path;
+		const releaseDate = data.release_date || data.first_air_date;
 
 		$("#review-movie-title").text(title);
-		$("#review-movie-poster").attr("src", imageUrl);
-		$("#review-movie-poster-bg").attr("src", imageUrl);
+		$("#review-movie-poster").attr("src", posterUrl);
+		$("#review-movie-poster-bg").attr("src", posterUrl);
+		$("#review-banner").attr("src", bannerUrl);
+		$("#review-movie-release").text(releaseDate ? convertDate(releaseDate) : "N/A");
+		$("#review-movie-rating").text(`${Number((data.vote_average || 0).toFixed(1))}/10`);
+		$("#review-movie-overview").text(data.overview && data.overview.length > 0 ? data.overview : "No overview is available");
 
+		const genreContainer = document.getElementById("review-genre-tags");
+		genreContainer.innerHTML = "";
+		const genres = data.genres && data.genres.length > 0 ? data.genres : [{ name: "Unknown genre" }];
+		genres.forEach(genre => {
+			const span = document.createElement("span");
+			span.className = "px-4 py-1 bg-[#363636] text-yellow-400 font-medium rounded-full text-xs shadow";
+			span.textContent = genre.name;
+			genreContainer.appendChild(span);
+		});
+
+		$("#btn-load-more-all-review").attr("data-ref", displayType);
+		$("#btn-load-more-all-review").attr("data-slug", id);
 		$("#btn-load-more-all-review").attr("data-image", data.poster_path);
 		$("#btn-load-more-all-review").attr("data-title-name", title);
 	});

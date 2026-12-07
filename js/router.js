@@ -149,8 +149,8 @@
 		$("#btn-load-more-all-review").attr("data-ref", type).attr("data-slug", id);
 		$("#review-list").html("");
 		$("#load-more-all-review").removeClass("hidden");
-		if (typeof runReviewHeader === "function") {
-			runReviewHeader(id, type); // poster + title (empty on a cold deep link otherwise)
+		if (typeof openReviewHeader === "function") {
+			openReviewHeader(id, type); // hero: banner, poster, title, release, genre, rating, overview
 		}
 		runReviewList(id, type, "#review-list", 1, 50, 250, true, function () {});
 	}
