@@ -1100,6 +1100,34 @@ var selectedTvGenreId = []
 let movieGenre = [];
 let tvGenre = [];
 
+function updateGenreSearchTitle() {
+	const $title = $("#genre-search-title");
+
+	let displayType = "";
+	let selectedIds = [];
+	let genreList = [];
+
+	if (selectedMovieGenreId.length > 0) {
+		displayType = "Movies";
+		selectedIds = selectedMovieGenreId;
+		genreList = movieGenre;
+	} else if (selectedTvGenreId.length > 0) {
+		displayType = "TV Shows";
+		selectedIds = selectedTvGenreId;
+		genreList = tvGenre;
+	} else {
+		$title.addClass("hidden").text("");
+		return;
+	}
+
+	const names = selectedIds
+		.map(id => genreList.find(genre => genre.id === id))
+		.filter(genre => genre != null)
+		.map(genre => genre.name);
+
+	$title.removeClass("hidden").text(`Here are ${displayType} with ${names.join(", ")}`);
+}
+
 async function runMovieGenreList() {	
 	$('#movieGenreList').append("<li class='px-3 py-1'>No Genre Available</li>");
 
@@ -1155,11 +1183,12 @@ async function runSelectedGenreMovie(index) {
 	if (movieGenre[index]) {
 		if (selectedMovieGenreId.includes(movieGenre[index].id)) {
 			const i = selectedMovieGenreId.indexOf(movieGenre[index].id);
-			selectedMovieGenreId.splice(i, 1); 
+			selectedMovieGenreId.splice(i, 1);
 		} else {
 			selectedMovieGenreId.push(movieGenre[index].id);
 		}
 		populateItemGenre();
+		updateGenreSearchTitle();
 		
 		const section = document.getElementById('load-more-section-genre-list');
 		section.classList.add('hidden');
@@ -1243,11 +1272,12 @@ async function runSelectedGenreTv(index) {
 	if (tvGenre[index]) {
 		if (selectedTvGenreId.includes(tvGenre[index].id)) {
 			const i = selectedTvGenreId.indexOf(tvGenre[index].id);
-			selectedTvGenreId.splice(i, 1); 
+			selectedTvGenreId.splice(i, 1);
 		} else {
-			selectedTvGenreId.push(tvGenre[index].id);	 
+			selectedTvGenreId.push(tvGenre[index].id);
 		}
 		populateItemGenre();
+		updateGenreSearchTitle();
 
 		const section = document.getElementById('load-more-section-genre-list');
 		section.classList.add('hidden');
