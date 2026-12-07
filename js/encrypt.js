@@ -11,6 +11,7 @@ const AiModel = "Google AI Studio"
 const baseImageLoad = "https://image.tmdb.org/t/p/w300_and_h450_bestv2"
 const baseBackdropLoad = "https://image.tmdb.org/t/p/w1280"
 const baseProviderLogoLoad = "https://image.tmdb.org/t/p/w92"
+const baseStillLoad = "https://image.tmdb.org/t/p/w300"
 const baseUrlTmdb = "https://api.themoviedb.org/3/"
 const baseUrl = "https://findyourmovi.vercel.app/"
 const getGeminiUrl = (model) =>

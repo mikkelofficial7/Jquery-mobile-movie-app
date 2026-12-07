@@ -189,6 +189,21 @@ $(document).ready(function() {
 			runDetailCastData(currentActiveDetailId);
 		});
 
+		// TOTAL SEASONS chip bar -> load that season's episode list
+		$(document).on("click", ".item-season-chip", function () {
+			var tvId = $(this).attr("data-tv-id");
+			var seasonNumber = $(this).attr("data-season-number");
+
+			$(".item-season-chip")
+				.removeClass("item-season-chip-active bg-[#f7c942] text-black")
+				.addClass("bg-[#363636] text-yellow-400 hover:bg-[#2a2a2a]");
+			$(this)
+				.removeClass("bg-[#363636] text-yellow-400 hover:bg-[#2a2a2a]")
+				.addClass("item-season-chip-active bg-[#f7c942] text-black");
+
+			runSeasonEpisodes(tvId, seasonNumber);
+		});
+
 		// SCROLL TO TOP + fade the header while scrolling (opacity down to 0.3)
 		$(window).on("scroll", function () {
 			const st = $(window).scrollTop();
@@ -1799,6 +1814,8 @@ async function runDetailMovieData(movieId, isDisplayOnly = false) {
 		$("#section-season").addClass("hidden");
 		$("#section-revenue").removeClass("hidden");
 		$("#item-season").html("");
+		$("#season-episode-wrapper").addClass("hidden");
+		$("#season-episode-list").html("");
 
 		document.getElementById("item-revenue").textContent =
 		data.revenue ? `$${data.revenue.toLocaleString()}` : "N/A";
@@ -2044,13 +2061,11 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 		if (data.seasons.length > 0) {
 			$("#item-season").html("");
 		}
-		$.each(data.seasons, function(index, season) {
-			const posterSeason = season.poster_path == null
-					? defaultPosterImage
-					: baseImageLoad + season.poster_path;
+		$("#season-episode-wrapper").addClass("hidden");
+		$("#season-episode-list").html("");
 
-			const seasonOrdinal = season.season_number < 1 ? "Special edition" : "Season "+season.season_number;
-			$("#item-season").append("<li class = 'list-season flex flex-col items-center justify-center text-center p-4' data-id='"+season.id+"'><a href='#item-season-"+season.id+"'><p>"+seasonOrdinal+"</p><br/><img alt='Poster' class = 'poster-images-small' src = "+posterSeason+"></img></a><br><p class = 'list-item-title'><b>Title : </b>"+truncateLongTitle(season.name, 30)+"</p><p><b>Rating : </b>⭐ "+(season.vote_average || 0)+"/10</p><p>"+season.episode_count+" episode</p></a></li>");
+		$.each(data.seasons, function(index, season) {
+			createSeasonChip(tvShowId, season);
 		});
 
 		document.getElementById("item-revenue").textContent =
@@ -2098,6 +2113,81 @@ async function runDetailTvShowData(tvShowId, isDisplayOnly = false) {
 			$("#load-more-reviews").removeClass("hidden")
 		}
   	})
+}
+
+// Total Seasons chip bar: one pill per season; clicking a chip loads that
+// season's episode list via tv/{id}/season/{season_number}.
+function createSeasonChip(tvShowId, season) {
+	const seasonOrdinal = season.season_number < 1 ? "Specials" : "Season " + season.season_number;
+
+	const $li = $("<li>")
+		.addClass("item-season-chip flex-none px-4 py-2 rounded-full text-sm font-medium cursor-pointer transition-all bg-[#363636] text-yellow-400 hover:bg-[#2a2a2a]")
+		.attr("data-tv-id", tvShowId)
+		.attr("data-season-number", season.season_number)
+		.text(seasonOrdinal);
+
+	$("#item-season").append($li);
+}
+
+function formatRuntime(minutes) {
+	if (!minutes || minutes <= 0) {
+		return "";
+	}
+
+	const hours = Math.floor(minutes / 60);
+	const mins = minutes % 60;
+
+	if (hours > 0) {
+		return hours + " hr" + (mins > 0 ? " " + mins + " min" : "");
+	}
+
+	return mins + " min";
+}
+
+function createEpisodeItem(episode) {
+	const stillUrl = episode.still_path == null
+		? defaultPosterImage
+		: baseStillLoad + episode.still_path;
+
+	const $li = $("<li>").addClass("flex items-center gap-4 bg-white/5 rounded-xl p-2 sm:p-3");
+
+	const $img = $("<img>")
+		.attr("src", stillUrl)
+		.attr("alt", episode.name)
+		.addClass("w-28 h-16 sm:w-36 sm:h-20 object-cover rounded-lg flex-shrink-0");
+
+	const $content = $("<div>").addClass("flex-1 min-w-0");
+	const $title = $("<p>").addClass("font-semibold text-[#f8f8ff] truncate")
+		.text(episode.episode_number + ". " + episode.name);
+	const $overview = $("<p>").addClass("text-sm text-gray-400 truncate")
+		.text(episode.overview && episode.overview.length > 0 ? episode.overview : "No overview available");
+	$content.append($title, $overview);
+
+	const $runtime = $("<span>").addClass("text-sm text-gray-400 shrink-0 ml-2 whitespace-nowrap")
+		.text(formatRuntime(episode.runtime));
+
+	$li.append($img, $content, $runtime);
+	$("#season-episode-list").append($li);
+}
+
+async function runSeasonEpisodes(tvShowId, seasonNumber) {
+	const apikey = await decryptString(ciphertext, iv, password);
+
+	$("#season-episode-wrapper").removeClass("hidden");
+	$("#season-detail-title").text("Loading...");
+	$("#season-episode-list").html("");
+
+	$.getJSON(`${baseUrlTmdb}tv/${tvShowId}/season/${seasonNumber}?api_key=${apikey}`, function(data) {
+		const episodes = data.episodes || [];
+
+		$("#season-detail-title").text(
+			(data.name || "Season " + seasonNumber) + " (" + episodes.length + " Episode" + (episodes.length === 1 ? "" : "s") + ")"
+		);
+
+		episodes.forEach(episode => {
+			createEpisodeItem(episode);
+		});
+	});
 }
 
 async function runDetailCastData(castId, isDisplayOnly = false) {
