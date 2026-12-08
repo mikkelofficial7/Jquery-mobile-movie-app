@@ -810,7 +810,7 @@ async function runReviewListHome(listOfData = [], displayType = "", page = 1) {
 		
 		takeOnly.forEach(itemReviews => {
 			const imageUrl = itemReviews.poster_path == null
-			? "https://connectkaro.org/wp-content/uploads/2019/03/placeholder-profile-male-500x500.png"
+			? "https://i1.sndcdn.com/avatars-000245472345-2odmx5-t240x240.jpg"
 			: baseImageLoad + itemReviews.poster_path;
 
 			const container = document.createElement("div");
@@ -960,7 +960,7 @@ async function runReviewDetail(reviewId) {
 		// avatars everywhere else in the app (review list cards).
 		let avatarUrl;
 		if (rawAvatarPath == null) {
-			avatarUrl = "https://connectkaro.org/wp-content/uploads/2019/03/placeholder-profile-male-500x500.png";
+			avatarUrl = "https://i1.sndcdn.com/avatars-000245472345-2odmx5-t240x240.jpg";
 		} else if (/^\/https?:\/\//i.test(rawAvatarPath)) {
 			avatarUrl = rawAvatarPath.substring(1);
 		} else {
@@ -968,7 +968,7 @@ async function runReviewDetail(reviewId) {
 		}
 
 		if (avatarUrl.includes("2297419_orig.jpg")) {
-			avatarUrl = "https://connectkaro.org/wp-content/uploads/2019/03/placeholder-profile-male-500x500.png";
+			avatarUrl = "https://i1.sndcdn.com/avatars-000245472345-2odmx5-t240x240.jpg";
 		}
 
 		$("#review-detail-header-title").text(authorName + "'s All Reviews");
@@ -2387,7 +2387,7 @@ function createElementReviewList(listReview, parentList, maxItem, maxCommentLeng
 
 	takeOnly.forEach(function(data) {
 		const imageUrl = data.author_details.avatar_path == null
-			? "https://connectkaro.org/wp-content/uploads/2019/03/placeholder-profile-male-500x500.png"
+			? "https://i1.sndcdn.com/avatars-000245472345-2odmx5-t240x240.jpg"
 			: baseImageLoad + data.author_details.avatar_path;
 
 		const $li = $('<li>')
