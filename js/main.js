@@ -10,14 +10,6 @@ function getDefaultCastImage(gender) {
 	return defaultActorImage;
 }
 
-// Sets the 400px-wide cast banner (and its blurred-edge duplicate) to the given
-// profile image, falling back to a gender default when there's no file_path.
-function setCastBanner(filePath, gender) {
-	const imageUrl = filePath ? baseImageLoad + filePath : getDefaultCastImage(gender);
-	document.getElementById("cast-banner").src = imageUrl;
-	document.getElementById("cast-banner-blur").src = imageUrl;
-}
-
 const scrollAmount = 320;
 
 var currentPageUpcoming = 1;
@@ -2331,11 +2323,10 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 		document.getElementById("cast-place-birth").textContent = data.place_of_birth != null ? data.place_of_birth : "N/A";
 		document.getElementById("cast-date-birth").textContent = birthAndDeathDay;
 		document.getElementById("cast-poster").src = imageUrl;
+		document.getElementById("cast-banner").src = imageUrl;
 		document.getElementById("cast-bg").src = imageUrl;
 		document.getElementById("cast-gender").textContent = castGender[data.gender];
 		document.getElementById("cast-biodata").textContent = data.biography.length > 0 ? data.biography : "No Biography";
-
-		setCastBanner(data.profile_path, data.gender);
 
 		runCastImages(castId, data.gender);
 
@@ -2346,9 +2337,10 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 						: baseImageLoad + dataImdb.person_results[0].profile_path;
 
 				document.getElementById("cast-poster").src = imageUrl;
+				document.getElementById("cast-banner").src = imageUrl;
+				document.getElementById("cast-bg").src = imageUrl;
 				document.getElementById("cast-name").textContent = dataImdb.person_results[0].name;
 				document.getElementById("cast-gender").textContent = castGender[dataImdb.person_results[0].gender];
-				setCastBanner(dataImdb.person_results[0].profile_path, dataImdb.person_results[0].gender);
 
 				if (dataImdb.person_results[0].known_for.length > 0) {
 					$("#cast-movies").html("");
@@ -2364,8 +2356,9 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 	});
 }
 
-// Fills the faint cast backdrop and the photo gallery strip from the person's
-// own image gallery.
+// Fills the cast hero banner (and faint backdrop) from the person's own image
+// gallery, mirroring the item detail page. Falls back to a gender default when
+// the person has no profile images.
 async function runCastImages(castId, gender) {
 	if (castId == null) {
 		return;
@@ -2375,15 +2368,12 @@ async function runCastImages(castId, gender) {
 
 	$.getJSON(baseUrlTmdb+"person/"+castId+"/images?api_key="+apikey, function(data) {
 		const profiles = data.profiles || [];
-		const bgUrl = profiles.length > 0 && profiles[0].file_path
+		const bannerUrl = profiles.length > 0 && profiles[0].file_path
 			? baseBackdropLoad + profiles[0].file_path
 			: getDefaultCastImage(gender);
 
-		document.getElementById("cast-bg").src = bgUrl;
-
-		if (profiles.length > 0) {
-			setCastBanner(profiles[0].file_path, gender);
-		}
+		document.getElementById("cast-banner").src = bannerUrl;
+		document.getElementById("cast-bg").src = bannerUrl;
 
 		const section = document.getElementById("section-cast-images");
 		const list = document.getElementById("cast-images");
@@ -2409,7 +2399,9 @@ async function runCastImages(castId, gender) {
 			img.alt = "Cast photo";
 			img.className = "rounded-lg shadow-md w-full h-auto cursor-pointer";
 			img.addEventListener("click", function () {
-				setCastBanner(profile.file_path, gender);
+				const fullUrl = baseBackdropLoad + profile.file_path;
+				document.getElementById("cast-banner").src = fullUrl;
+				document.getElementById("cast-bg").src = fullUrl;
 			});
 
 			li.appendChild(img);

@@ -164,13 +164,15 @@
     <div data-role="content" class="bg-[#0f0f0f] text-[#f8f8ff] min-h-screen">
         <div class="hidden topSnackbar fixed top-5 left-1/2 transform -translate-x-1/2 text-white text-sm px-4 py-2 rounded-lg shadow-lg z-50"></div>
 
-        <!-- HEADER: poster + info -->
+        <!-- HERO: banner (top on mobile, right on desktop) with poster + info overlapping -->
         <div class="relative overflow-hidden">
           <img id="cast-bg" class="absolute inset-0 w-full h-full object-cover opacity-10 z-0"/>
+          <img id="cast-banner" alt="Cast preview" class="absolute top-0 right-0 w-full h-[340px] object-cover object-top z-0 min-[750px]:h-full min-[750px]:w-[62%]"/>
+          <div class="absolute inset-0 z-[1] bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/50 to-transparent min-[750px]:bg-gradient-to-r min-[750px]:from-[#0f0f0f] min-[750px]:via-[#0f0f0f]/70 min-[750px]:to-transparent"></div>
 
-          <div class="relative z-10 flex flex-col gap-5 px-5 pt-8 pb-8 min-[750px]:flex-row min-[750px]:items-center min-[750px]:gap-8 min-[750px]:px-12">
+          <div class="relative z-10 flex flex-col gap-5 px-5 pt-[200px] pb-8 min-[750px]:flex-row min-[750px]:items-center min-[750px]:gap-8 min-[750px]:px-12 min-[750px]:pt-16 min-[750px]:min-h-[460px]">
             <img id="cast-poster" src="#" alt="Cast Poster" class="w-28 rounded-xl shadow-2xl shrink-0 min-[750px]:w-52"/>
-            <div class="min-[750px]:max-w-2xl">
+            <div class="min-[750px]:max-w-2xl [text-shadow:0_1px_4px_rgba(0,0,0,0.85)]">
               <div class="flex flex-wrap gap-2 mb-4">
                 <div id="goToRealPage"
                     class="text-sm text-[#f8f8ff] bg-gradient-to-b from-[#6facd5] to-[#456f9a] rounded-[6px] px-4 py-2 inline-flex items-center gap-2 cursor-pointer">
@@ -194,13 +196,6 @@
 
         <!-- BODY -->
         <div class="px-5 py-6 min-[750px]:px-12">
-          <section class="mb-6">
-            <div class="relative w-[400px] max-w-full mx-auto">
-              <img id="cast-banner-blur" alt="" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-60 -z-10 rounded-2xl"/>
-              <img id="cast-banner" alt="Cast banner" class="relative w-full h-auto object-cover rounded-2xl shadow-2xl"/>
-            </div>
-          </section>
-
           <section id="section-cast-images" class="mb-6 hidden">
             <h2 class="text-xl font-semibold mb-2">Photos</h2>
             <div class="overflow-x-auto whitespace-nowrap py-2">
