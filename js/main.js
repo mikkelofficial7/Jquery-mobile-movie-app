@@ -2330,11 +2330,11 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 		document.getElementById("cast-place-birth").textContent = data.place_of_birth != null ? data.place_of_birth : "N/A";
 		document.getElementById("cast-date-birth").textContent = birthAndDeathDay;
 		document.getElementById("cast-poster").src = imageUrl;
-		setCastBanner(imageUrl);
+		setCastBanner(defaultCastBannerImage);
 		document.getElementById("cast-gender").textContent = castGender[data.gender];
 		document.getElementById("cast-biodata").textContent = data.biography.length > 0 ? data.biography : "No Biography";
 
-		runCastImages(castId, data.gender);
+		runCastImages(castId);
 
 		if (data.imdb_id != null) {
 			$.getJSON(baseUrlTmdb+"find/"+data.imdb_id+"?api_key="+apikey+"&external_source=imdb_id", function(dataImdb) {
@@ -2343,7 +2343,6 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 						: baseImageLoad + dataImdb.person_results[0].profile_path;
 
 				document.getElementById("cast-poster").src = imageUrl;
-				setCastBanner(imageUrl);
 				document.getElementById("cast-name").textContent = dataImdb.person_results[0].name;
 				document.getElementById("cast-gender").textContent = castGender[dataImdb.person_results[0].gender];
 
@@ -2362,9 +2361,9 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 }
 
 // Fills the cast hero banner (and faint backdrop) from the person's own image
-// gallery, mirroring the item detail page. Falls back to a gender default when
-// the person has no profile images.
-async function runCastImages(castId, gender) {
+// gallery, mirroring the item detail page. Falls back to the default banner
+// background when the person has no profile images.
+async function runCastImages(castId) {
 	if (castId == null) {
 		return;
 	}
@@ -2375,7 +2374,7 @@ async function runCastImages(castId, gender) {
 		const profiles = data.profiles || [];
 		const bannerUrl = profiles.length > 0 && profiles[0].file_path
 			? baseBackdropLoad + profiles[0].file_path
-			: getDefaultCastImage(gender);
+			: defaultCastBannerImage;
 
 		setCastBanner(bannerUrl);
 
