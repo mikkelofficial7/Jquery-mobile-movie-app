@@ -161,50 +161,54 @@
   </div>
   <!-- Cast page -->
   <div data-title="MoviSnap | Cast Profile" id="external-section-cast">
-    <div data-role="content">
-      <div class="relative text-[#f8f8ff] overflow-hidden rounded-xl shadow-lg">
-          <img id="cast-bg" class="absolute inset-0 w-full h-full object-cover opacity-40 z-0"/>
-          <div class="hidden topSnackbar fixed top-5 left-1/2 transform -translate-x-1/2 text-white text-sm px-4 py-2 rounded-lg shadow-lg z-50">
+    <div data-role="content" class="bg-[#0f0f0f] text-[#f8f8ff] min-h-screen">
+        <div class="hidden topSnackbar fixed top-5 left-1/2 transform -translate-x-1/2 text-white text-sm px-4 py-2 rounded-lg shadow-lg z-50"></div>
+
+        <!-- HERO: banner (top on mobile, right on desktop) with poster + info overlapping -->
+        <div class="relative overflow-hidden">
+          <img id="cast-bg" class="absolute inset-0 w-full h-full object-cover opacity-10 z-0"/>
+          <img id="cast-banner" alt="Cast preview" class="absolute top-0 right-0 w-full h-[340px] object-cover object-top z-0 min-[750px]:h-full min-[750px]:w-[62%]"/>
+          <div class="absolute inset-0 z-[1] bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/50 to-transparent min-[750px]:bg-gradient-to-r min-[750px]:from-[#0f0f0f] min-[750px]:via-[#0f0f0f]/70 min-[750px]:to-transparent"></div>
+
+          <div class="relative z-10 flex flex-col gap-5 px-5 pt-[200px] pb-8 min-[750px]:flex-row min-[750px]:items-center min-[750px]:gap-8 min-[750px]:px-12 min-[750px]:pt-16 min-[750px]:min-h-[460px]">
+            <img id="cast-poster" src="#" alt="Cast Poster" class="w-28 rounded-xl shadow-2xl shrink-0 min-[750px]:w-52"/>
+            <div class="min-[750px]:max-w-2xl [text-shadow:0_1px_4px_rgba(0,0,0,0.85)]">
+              <div class="flex flex-wrap gap-2 mb-4">
+                <div id="goToRealPage"
+                    class="text-sm text-[#f8f8ff] bg-gradient-to-b from-[#6facd5] to-[#456f9a] rounded-[6px] px-4 py-2 inline-flex items-center gap-2 cursor-pointer">
+                    <i class="fas fa-home"></i>
+                    Open Website
+                </div>
+                <div id="copyLinkCast"
+                    class="text-sm text-[#f8f8ff] bg-gradient-to-b from-[#aaad29] to-[#858722] rounded-[6px] px-4 py-2 inline-flex items-center gap-2 cursor-pointer">
+                    <i class="fas fa-copy"></i>
+                    Copy Link
+                </div>
+              </div>
+              <h1 id="cast-name" class="text-3xl font-bold leading-tight mb-3 min-[750px]:text-5xl">N/A</h1>
+              <p class="text-sm text-[#f8f8ff] mb-1"><b>Aliases: </b><span id="cast-alias">N/A</span></p>
+              <p class="text-sm text-[#f8f8ff] mb-1"><b>Place of Birth: </b><span id="cast-place-birth">N/A</span></p>
+              <p class="text-sm text-[#f8f8ff] mb-1"><b>Date of Birth: </b><span id="cast-date-birth">N/A</span></p>
+              <p class="text-sm text-[#f8f8ff]"><b>Gender: </b><span id="cast-gender">N/A</span></p>
+            </div>
           </div>
-          <div class="relative z-10 p-6 md:p-10 backdrop-blur-sm">
-            <header class="flex items-center gap-4 mb-6">
-              <img id="cast-poster" src="#" alt="Cast Poster"
-                  class="w-24 h-36 object-cover rounded shadow-md md:w-40 md:h-60"/>
+        </div>
+
+        <!-- BODY -->
+        <div class="px-5 py-6 min-[750px]:px-12">
+          <section class="mb-6">
+            <h2 class="text-xl font-semibold mb-2">Short Biography</h2>
+            <p id="cast-biodata" class="text-[#f8f8ff]">No Biography</p>
+          </section>
+
+          <section class="mb-6 space-y-4 text-sm text-[#f8f8ff]">
               <div>
-              <div id="goToRealPage" 
-                  class="text-sm text-[#f8f8ff] bg-gradient-to-b from-[#6facd5] to-[#456f9a] rounded-[6px] px-4 py-2 inline-flex items-center gap-2 mb-4">
-                  <i class="fas fa-home"></i>
-                  Open Website
-              </div> 
-              <div id="copyLinkCast" 
-                  class="text-sm text-[#f8f8ff] bg-gradient-to-b from-[#aaad29] to-[#858722] rounded-[6px] px-4 py-2 inline-flex items-center gap-2 mb-4">
-                  <i class="fas fa-copy"></i>
-                  Copy Link
-              </div>          
-               <div class="space-y-1">
-                  <h1 id="cast-name" class="text-2xl md:text-3xl font-bold">N/A</h1>
-                </div>     
-                <p class="text-sm text-[#f8f8ff]"><b>Aliases: </b><span id="cast-alias">N/A</span></p>     
-                <p class="text-sm text-[#f8f8ff]"><b>Place of Birth: </b><span id="cast-place-birth">N/A</span></p>
-                <p class="text-sm text-[#f8f8ff]"><b>Date of Birth: </b><span id="cast-date-birth">N/A</span></p>
-                <p class="text-sm text-[#f8f8ff]"><b>Gender: </b><span id="cast-gender">N/A</span></p>
-              </div>
-            </header>
-
-            <section class="mb-6">
-              <h2 class="text-xl font-semibold mb-2">Short Biography</h2>
-              <p id="cast-biodata" class="text-[#f8f8ff]">No Biography</p>
-            </section>
-
-            <section class="mb-6 space-y-4 text-sm text-[#f8f8ff]">
-                <div>
-                  <h2 class="text-xl font-semibold mb-2">Known from</h2>
-                  <ul id="cast-movies" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-2 justify-center">
-                    N/A
-                  </ul>
-              </div>
-            </section>
-          </div>
+                <h2 class="text-xl font-semibold mb-2">Known from</h2>
+                <ul id="cast-movies" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-2 justify-center">
+                  N/A
+                </ul>
+            </div>
+          </section>
         </div>
     </div>
   </div>
