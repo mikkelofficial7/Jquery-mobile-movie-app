@@ -10,6 +10,14 @@ function getDefaultCastImage(gender) {
 	return defaultActorImage;
 }
 
+// Sets the 150px-wide cast banner, its blurred-edge duplicate, and the faint
+// full-page backdrop to the same image.
+function setCastBanner(imageUrl) {
+	document.getElementById("cast-banner").src = imageUrl;
+	document.getElementById("cast-banner-blur").src = imageUrl;
+	document.getElementById("cast-bg").src = imageUrl;
+}
+
 const scrollAmount = 320;
 
 var currentPageUpcoming = 1;
@@ -2323,8 +2331,7 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 		document.getElementById("cast-place-birth").textContent = data.place_of_birth != null ? data.place_of_birth : "N/A";
 		document.getElementById("cast-date-birth").textContent = birthAndDeathDay;
 		document.getElementById("cast-poster").src = imageUrl;
-		document.getElementById("cast-banner").src = imageUrl;
-		document.getElementById("cast-bg").src = imageUrl;
+		setCastBanner(imageUrl);
 		document.getElementById("cast-gender").textContent = castGender[data.gender];
 		document.getElementById("cast-biodata").textContent = data.biography.length > 0 ? data.biography : "No Biography";
 
@@ -2337,8 +2344,7 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 						: baseImageLoad + dataImdb.person_results[0].profile_path;
 
 				document.getElementById("cast-poster").src = imageUrl;
-				document.getElementById("cast-banner").src = imageUrl;
-				document.getElementById("cast-bg").src = imageUrl;
+				setCastBanner(imageUrl);
 				document.getElementById("cast-name").textContent = dataImdb.person_results[0].name;
 				document.getElementById("cast-gender").textContent = castGender[dataImdb.person_results[0].gender];
 
@@ -2372,8 +2378,7 @@ async function runCastImages(castId, gender) {
 			? baseBackdropLoad + profiles[0].file_path
 			: getDefaultCastImage(gender);
 
-		document.getElementById("cast-banner").src = bannerUrl;
-		document.getElementById("cast-bg").src = bannerUrl;
+		setCastBanner(bannerUrl);
 
 		const section = document.getElementById("section-cast-images");
 		const list = document.getElementById("cast-images");
@@ -2399,9 +2404,7 @@ async function runCastImages(castId, gender) {
 			img.alt = "Cast photo";
 			img.className = "rounded-lg shadow-md w-full h-auto cursor-pointer";
 			img.addEventListener("click", function () {
-				const fullUrl = baseBackdropLoad + profile.file_path;
-				document.getElementById("cast-banner").src = fullUrl;
-				document.getElementById("cast-bg").src = fullUrl;
+				setCastBanner(baseBackdropLoad + profile.file_path);
 			});
 
 			li.appendChild(img);
