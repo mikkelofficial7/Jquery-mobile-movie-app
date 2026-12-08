@@ -10,12 +10,13 @@ function getDefaultCastImage(gender) {
 	return defaultActorImage;
 }
 
-// Sets the 150px-wide cast banner, its blurred-edge duplicate, and the faint
-// full-page backdrop to the same image.
+// Sets the 150px-wide cast banner and the 250px-wide cast background preview
+// to the same image, each with its own blurred-edge duplicate behind it.
 function setCastBanner(imageUrl) {
 	document.getElementById("cast-banner").src = imageUrl;
 	document.getElementById("cast-banner-blur").src = imageUrl;
 	document.getElementById("cast-bg").src = imageUrl;
+	document.getElementById("cast-bg-blur").src = imageUrl;
 }
 
 const scrollAmount = 320;
