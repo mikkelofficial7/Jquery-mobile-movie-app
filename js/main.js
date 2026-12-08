@@ -2372,6 +2372,39 @@ async function runCastImages(castId, gender) {
 
 		document.getElementById("cast-banner").src = bannerUrl;
 		document.getElementById("cast-bg").src = bannerUrl;
+
+		const section = document.getElementById("section-cast-images");
+		const list = document.getElementById("cast-images");
+		list.innerHTML = "";
+
+		if (profiles.length < 1) {
+			section.classList.add("hidden");
+			return;
+		}
+
+		section.classList.remove("hidden");
+
+		profiles.forEach(profile => {
+			if (!profile.file_path) {
+				return;
+			}
+
+			const li = document.createElement("li");
+			li.className = "flex-none w-28";
+
+			const img = document.createElement("img");
+			img.src = baseImageLoad + profile.file_path;
+			img.alt = "Cast photo";
+			img.className = "rounded-lg shadow-md w-full h-auto cursor-pointer";
+			img.addEventListener("click", function () {
+				const fullUrl = baseBackdropLoad + profile.file_path;
+				document.getElementById("cast-banner").src = fullUrl;
+				document.getElementById("cast-bg").src = fullUrl;
+			});
+
+			li.appendChild(img);
+			list.appendChild(li);
+		});
 	});
 }
 
