@@ -19,7 +19,6 @@ const getGeminiUrl = (model) =>
 const defaultMovieImage = "/assets/default_movie.png"
 const defaultActorImage = "/assets/default_actor.jpg"
 const defaultActressImage = "/assets/default_actress.jpg"
-const defaultCastBannerImage = "/assets/default_img_bg.png"
 const defaultCompanyLogo = "https://www.shutterstock.com/image-vector/image-icon-trendy-flat-style-600nw-643080895.jpg"
 
 const maxGeminiOutputToken = 100

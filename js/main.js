@@ -10,13 +10,6 @@ function getDefaultCastImage(gender) {
 	return defaultActorImage;
 }
 
-// Sets the 150px-wide cast banner and its blurred-edge duplicate to the same
-// image.
-function setCastBanner(imageUrl) {
-	document.getElementById("cast-banner").src = imageUrl;
-	document.getElementById("cast-banner-blur").src = imageUrl;
-}
-
 const scrollAmount = 320;
 
 var currentPageUpcoming = 1;
@@ -2330,7 +2323,6 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 		document.getElementById("cast-place-birth").textContent = data.place_of_birth != null ? data.place_of_birth : "N/A";
 		document.getElementById("cast-date-birth").textContent = birthAndDeathDay;
 		document.getElementById("cast-poster").src = imageUrl;
-		setCastBanner(defaultCastBannerImage);
 		document.getElementById("cast-gender").textContent = castGender[data.gender];
 		document.getElementById("cast-biodata").textContent = data.biography.length > 0 ? data.biography : "No Biography";
 
@@ -2360,9 +2352,9 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 	});
 }
 
-// Fills the cast hero banner (and faint backdrop) from the person's own image
-// gallery, mirroring the item detail page. Falls back to the default banner
-// background when the person has no profile images.
+// Builds the Photos gallery strip from the person's own image gallery. Does
+// not touch the banner on load — it stays hidden until the user interacts
+// with it.
 async function runCastImages(castId) {
 	if (castId == null) {
 		return;
@@ -2372,11 +2364,6 @@ async function runCastImages(castId) {
 
 	$.getJSON(baseUrlTmdb+"person/"+castId+"/images?api_key="+apikey, function(data) {
 		const profiles = data.profiles || [];
-		const bannerUrl = profiles.length > 0 && profiles[0].file_path
-			? baseBackdropLoad + profiles[0].file_path
-			: defaultCastBannerImage;
-
-		setCastBanner(bannerUrl);
 
 		const section = document.getElementById("section-cast-images");
 		const list = document.getElementById("cast-images");
