@@ -2299,7 +2299,7 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 
 	$.getJSON(baseUrlTmdb+"person/"+castId+"?api_key="+apikey, function(data) {
 		const imageUrl = data.profile_path == null
-						? defaultActorImage
+						? getDefaultCastImage(data.gender)
 						: baseImageLoad + data.profile_path;
 
 		let birthAndDeathDay = "N/A";
@@ -2319,7 +2319,7 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 		if (data.imdb_id != null) {
 			$.getJSON(baseUrlTmdb+"find/"+data.imdb_id+"?api_key="+apikey+"&external_source=imdb_id", function(dataImdb) {
 				const imageUrl = dataImdb.person_results[0].profile_path == null
-						? defaultActorImage
+						? getDefaultCastImage(dataImdb.person_results[0].gender)
 						: baseImageLoad + dataImdb.person_results[0].profile_path;
 
 				document.getElementById("cast-poster").src = imageUrl;
