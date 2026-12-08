@@ -4,6 +4,12 @@ var listReviewMovieData = [];
 var listReviewTvShowData = [];
 const castGender = ["Not Set", "Female", "Male", "Non Binary"];
 
+function getDefaultCastImage(gender) {
+	if (gender === 1) return defaultActressImage;
+	if (gender === 2) return defaultActorImage;
+	return defaultActorImage;
+}
+
 const scrollAmount = 320;
 
 var currentPageUpcoming = 1;
@@ -706,9 +712,9 @@ async function runCastTrendingTodayList() {
 
 			data.results.forEach(data => {
 				const imageUrl = data.profile_path == null
-						? defaultActorImage
+						? getDefaultCastImage(data.gender)
 						: baseImageLoad + data.profile_path;
-				
+
 				const slide = document.createElement("div");
 				slide.className = "list-cast relative w-1/3 h-[200px] flex-shrink-0 overflow-hidden flex items-center justify-center shadow-lg";
 				slide.setAttribute("data-slug", data.id);
@@ -1285,7 +1291,7 @@ async function runSearchActorList(currentPage, keyword) {
 
 function createActorSearchItem(item) {
 	const photoCast = item["profile_path"] == null
-						? defaultActorImage
+						? getDefaultCastImage(item["gender"])
 						: baseImageLoad + item["profile_path"];
 
 	const $li = $("<li>")
