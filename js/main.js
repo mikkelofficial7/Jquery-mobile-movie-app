@@ -10,6 +10,14 @@ function getDefaultCastImage(gender) {
 	return defaultActorImage;
 }
 
+// Sets the 400px-wide cast banner (and its blurred-edge duplicate) to the given
+// profile image, falling back to a gender default when there's no file_path.
+function setCastBanner(filePath, gender) {
+	const imageUrl = filePath ? baseImageLoad + filePath : getDefaultCastImage(gender);
+	document.getElementById("cast-banner").src = imageUrl;
+	document.getElementById("cast-banner-blur").src = imageUrl;
+}
+
 const scrollAmount = 320;
 
 var currentPageUpcoming = 1;
@@ -2327,6 +2335,8 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 		document.getElementById("cast-gender").textContent = castGender[data.gender];
 		document.getElementById("cast-biodata").textContent = data.biography.length > 0 ? data.biography : "No Biography";
 
+		setCastBanner(data.profile_path, data.gender);
+
 		runCastImages(castId, data.gender);
 
 		if (data.imdb_id != null) {
@@ -2338,6 +2348,7 @@ async function runDetailCastData(castId, isDisplayOnly = false) {
 				document.getElementById("cast-poster").src = imageUrl;
 				document.getElementById("cast-name").textContent = dataImdb.person_results[0].name;
 				document.getElementById("cast-gender").textContent = castGender[dataImdb.person_results[0].gender];
+				setCastBanner(dataImdb.person_results[0].profile_path, dataImdb.person_results[0].gender);
 
 				if (dataImdb.person_results[0].known_for.length > 0) {
 					$("#cast-movies").html("");
@@ -2370,6 +2381,10 @@ async function runCastImages(castId, gender) {
 
 		document.getElementById("cast-bg").src = bgUrl;
 
+		if (profiles.length > 0) {
+			setCastBanner(profiles[0].file_path, gender);
+		}
+
 		const section = document.getElementById("section-cast-images");
 		const list = document.getElementById("cast-images");
 		list.innerHTML = "";
@@ -2394,7 +2409,7 @@ async function runCastImages(castId, gender) {
 			img.alt = "Cast photo";
 			img.className = "rounded-lg shadow-md w-full h-auto cursor-pointer";
 			img.addEventListener("click", function () {
-				document.getElementById("cast-bg").src = baseBackdropLoad + profile.file_path;
+				setCastBanner(profile.file_path, gender);
 			});
 
 			li.appendChild(img);
