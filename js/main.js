@@ -394,6 +394,13 @@ $(document).ready(function() {
 			}
 		});
 
+		$(document).on("keydown", "#et-search-actor", function (e) {
+			if (e.key === "Enter") {
+				e.preventDefault();
+				$(".btn-search-actor").trigger("click");
+			}
+		});
+
 		$(document).on("click", "#btn-load-more-search-actor", function () {
 			currentPageSearchActor += 1;
 
@@ -455,8 +462,12 @@ $(document).ready(function() {
 		});
 
 		document.getElementById("et-search").addEventListener('keydown', function(e) {
-			if (e.key === 'Enter' && !isToggleOn) {
-				e.preventDefault(); // Block new lines
+			if (e.key === 'Enter') {
+				e.preventDefault();
+
+				if (!isToggleOn) {
+					$(".btn-search").trigger("click"); // Submit on Enter (plain search only)
+				}
 			}
 		});
 	});
