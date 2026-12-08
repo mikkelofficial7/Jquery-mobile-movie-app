@@ -2403,7 +2403,7 @@ async function runCastImages(castId, gender) {
 			img.alt = "Cast photo";
 			img.className = "rounded-lg shadow-md w-full h-auto cursor-pointer";
 			img.addEventListener("click", function () {
-				setCastBanner(baseBackdropLoad + profile.file_path);
+				document.getElementById("cast-poster").src = baseImageLoad + profile.file_path;
 			});
 
 			li.appendChild(img);
