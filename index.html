@@ -688,15 +688,13 @@
     <div data-role="content" class="bg-[#0f0f0f] text-[#f8f8ff] min-h-screen">
         <div class="hidden topSnackbar fixed top-5 left-1/2 transform -translate-x-1/2 text-[#f8f8ff] text-sm px-4 py-2 rounded-lg shadow-lg z-50"></div>
 
-        <!-- HERO: banner (top on mobile, right on desktop) with poster + info overlapping -->
+        <!-- HEADER: poster + info -->
         <div class="relative overflow-hidden">
           <img id="cast-bg" class="absolute inset-0 w-full h-full object-cover opacity-10 z-0"/>
-          <img id="cast-banner" alt="Cast preview" class="absolute top-0 right-0 w-full h-[340px] object-cover object-top z-0 min-[750px]:h-full min-[750px]:w-[62%]"/>
-          <div class="absolute inset-0 z-[1] bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/50 to-transparent min-[750px]:bg-gradient-to-r min-[750px]:from-[#0f0f0f] min-[750px]:via-[#0f0f0f]/70 min-[750px]:to-transparent"></div>
 
-          <div class="relative z-10 flex flex-col gap-5 px-5 pt-[200px] pb-8 min-[750px]:flex-row min-[750px]:items-center min-[750px]:gap-8 min-[750px]:px-12 min-[750px]:pt-16 min-[750px]:min-h-[460px]">
+          <div class="relative z-10 flex flex-col gap-5 px-5 pt-8 pb-8 min-[750px]:flex-row min-[750px]:items-center min-[750px]:gap-8 min-[750px]:px-12">
             <img id="cast-poster" src="#" alt="Cast Poster" class="w-28 rounded-xl shadow-2xl shrink-0 min-[750px]:w-52"/>
-            <div class="min-[750px]:max-w-2xl [text-shadow:0_1px_4px_rgba(0,0,0,0.85)]">
+            <div class="min-[750px]:max-w-2xl">
               <h1 id="cast-name" class="text-3xl font-bold leading-tight mb-3 min-[750px]:text-5xl">N/A</h1>
               <p class="text-sm text-[#f8f8ff] mb-1"><b>Aliases: </b><span id="cast-alias">N/A</span></p>
               <p class="text-sm text-[#f8f8ff] mb-1"><b>Place of Birth: </b><span id="cast-place-birth">N/A</span></p>
